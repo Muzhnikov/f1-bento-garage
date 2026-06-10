@@ -50,6 +50,8 @@ export interface TeamCar {
 export interface NextRace {
   title: string;
   circuit: string;
+  location: string;
+  countryFlag: string;
   date: string;
   daysLeft: number;
   trackImage: string;
@@ -69,5 +71,4 @@ export interface Team {
   telemetry: TelemetryItem[];
   garageStatus: GarageStatus;
   quote: string;
-  nextRace: NextRace;
 }
