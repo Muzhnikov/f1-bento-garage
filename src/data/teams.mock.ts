@@ -9,6 +9,8 @@ export const teamsMock: Team[] = [
     description:
       'Aggressive engineering, ruthless race execution and a new generation of Red Bull speed.',
     logo: '/images/teams/redbull-logo.png',
+    teamLink: 'https://www.redbullracing.com/',
+    heroPattern: '/images/patterns/redbull-pattern.png',
     theme: {
       primary: '#3671c6',
       secondary: '#E10600',
@@ -17,9 +19,9 @@ export const teamsMock: Team[] = [
       card: '#07101D',
     },
     car: {
-      name: 'RB22 Concept',
+      name: 'RB22',
       year: '2026 Challenger',
-      image: '/images/cars/redbull-car.png',
+      image: '/images/cars/redbull-car.jpg',
       specs: [
         { label: 'Top Speed', value: '354.6 km/h' },
         { label: 'Power Unit', value: 'Red Bull Ford' },
@@ -78,6 +80,8 @@ export const teamsMock: Team[] = [
     description:
       'The most iconic name in Formula 1, now combining Leclerc’s one-lap speed with Hamilton’s championship experience.',
     logo: '/images/teams/ferrari-logo.png',
+    teamLink: 'https://www.ferrari.com/en-EN/formula1',
+    heroPattern: '/images/patterns/ferrari-pattern.png',
     theme: {
       primary: '#ED1131',
       secondary: '#8F0E18',
@@ -88,7 +92,7 @@ export const teamsMock: Team[] = [
     car: {
       name: 'SF-26 Concept',
       year: '2026 Challenger',
-      image: '/images/cars/ferrari-car.png',
+      image: '/images/cars/ferrari-car.jpg',
       specs: [
         { label: 'Top Speed', value: '352.8 km/h' },
         { label: 'Power Unit', value: 'Ferrari' },
@@ -152,6 +156,8 @@ export const teamsMock: Team[] = [
     description:
       'A sharp, modern racing team built around precision, confidence and one of the strongest young driver pairings on the grid.',
     logo: '/images/teams/mclaren-logo.png',
+    teamLink: 'https://www.mclaren.com/racing/formula-1/',
+    heroPattern: '/images/patterns/mclaren-pattern.png',
     theme: {
       primary: '#FF8000',
       secondary: '#47C7FC',
@@ -162,7 +168,7 @@ export const teamsMock: Team[] = [
     car: {
       name: 'MCL40 Concept',
       year: '2026 Challenger',
-      image: '/images/cars/mclaren-car.png',
+      image: '/images/cars/mclaren-car.jpg',
       specs: [
         { label: 'Top Speed', value: '355.1 km/h' },
         { label: 'Power Unit', value: 'Mercedes' },

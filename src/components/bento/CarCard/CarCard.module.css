@@ -1,0 +1,119 @@
+.carCard {
+  display: flex;
+  min-height: 100%;
+  padding: 0;
+}
+
+.imageSide {
+  position: relative;
+  flex: 1 1 70%;
+  min-width: 0;
+  min-height: 100%;
+  overflow: hidden;
+}
+
+.carTitle {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  z-index: 2;
+}
+
+.carTitle h2 {
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(42px, 5vw, 76px);
+  color: var(--team-primary);
+  line-height: 0.85;
+  font-weight: 800;
+  font-style: italic;
+}
+
+.carTitle p {
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.carImage {
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.1);
+}
+
+.specsSide {
+  flex: 0 0 250px;
+  position: relative;
+  padding: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.specsSide::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 1px;
+  background: radial-gradient(#fff 30%, transparent);
+}
+
+.specItem {
+  display: flex;
+  flex-direction: row;
+  gap: 16px;
+  align-items: center;
+  padding: 16px;
+  flex: 0 1 auto;
+  min-width: 225px;
+}
+
+.specText {
+  display: flex;
+  flex-direction: column;
+}
+
+.specText span {
+  color: var(--color-secondary);
+}
+
+.specText strong {
+  display: block;
+  color: #fff;
+  font-family: var(--font-exo), sans-serif;
+  line-height: 1;
+  font-weight: 900;
+}
+
+@media (max-width: 767px) {
+  .carCard {
+    flex-direction: column;
+  }
+
+  .imageSide {
+    min-height: 250px;
+  }
+
+  .carTitle {
+    left: 18px;
+    bottom: 18px;
+  }
+
+  .carTitle p {
+    font-size: 10px;
+  }
+
+  .specsSide {
+    justify-content: space-between;
+  }
+
+  .specsSide::before {
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: auto;
+    width: auto;
+    height: 1px;
+    background: radial-gradient(circle, #fff 45%, transparent);
+  }
+}

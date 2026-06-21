@@ -64,6 +64,8 @@ export interface Team {
   subtitle: string;
   description: string;
   logo: string;
+  teamLink: string;
+  heroPattern: string;
   theme: TeamTheme;
   car: TeamCar;
   drivers: Driver[];
