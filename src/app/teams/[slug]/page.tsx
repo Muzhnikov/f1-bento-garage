@@ -1,6 +1,6 @@
 import { notFound } from 'next/navigation';
 import BentoGrid from '@/components/bento/BentoGrid/BentoGrid';
-import { getTeamBySlug } from '@/services/teams.service';
+import { getTeamBySlug, getTeamsNavigation } from '@/services/teams.service';
 import type { TeamSlug } from '@/types/team';
 
 export default async function TeamsPage({
@@ -9,11 +9,14 @@ export default async function TeamsPage({
   params: Promise<{ slug: TeamSlug }>;
 }) {
   const { slug } = await params;
-  const team = await getTeamBySlug(slug);
+  const [team, teamsNavigation] = await Promise.all([
+    getTeamBySlug(slug),
+    getTeamsNavigation(),
+  ]);
 
   if (!team) {
     notFound();
   }
 
-  return <BentoGrid team={team} />;
+  return <BentoGrid team={team} teamsNavigation={teamsNavigation} />;
 }

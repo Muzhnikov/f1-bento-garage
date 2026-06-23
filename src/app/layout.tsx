@@ -23,7 +23,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${exo2.variable}`}>
+    <html lang='en' className={`${inter.variable} ${exo2.variable}`}>
       <body>{children}</body>
     </html>
   );

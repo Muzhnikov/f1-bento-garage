@@ -1,5 +1,6 @@
 import { CarCardSkeleton } from '@/components/bento/CarCard/CarCardSkeleton';
 import { HeroCardSkeleton } from '@/components/bento/HeroCard/HeroCardSkeleton';
+import TeamsNavigationSkeleton from '@/components/bento/TeamsNavigation/TeamsNavigationSkeleton';
 
 export default function BentoGridSkeleton() {
   return (
@@ -8,6 +9,7 @@ export default function BentoGridSkeleton() {
     >
       <HeroCardSkeleton />
       <CarCardSkeleton />
+      <TeamsNavigationSkeleton />
     </main>
   );
 }

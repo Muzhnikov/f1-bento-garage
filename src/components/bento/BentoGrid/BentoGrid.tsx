@@ -1,13 +1,15 @@
 import type { CSSProperties } from 'react';
 import { CarCard } from '@/components/bento/CarCard/CarCard';
 import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
-import type { Team } from '@/types/team';
+import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
+import type { Team, TeamNavigationItem } from '@/types/team';
 
 interface BentoGridProps {
   team: Team;
+  teamsNavigation: TeamNavigationItem[];
 }
 
-export default function BentoGrid({ team }: BentoGridProps) {
+export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
   return (
     <main
       // className={styles.bento}
@@ -21,8 +23,9 @@ export default function BentoGrid({ team }: BentoGridProps) {
         } as CSSProperties
       }
     >
-      <HeroCard team={team}></HeroCard>
+      <HeroCard team={team} />
       <CarCard car={team.car} />
+      <TeamsNavigationCard currentSlug={team.slug} items={teamsNavigation} />
     </main>
   );
 }

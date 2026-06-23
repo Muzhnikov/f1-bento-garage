@@ -1,4 +1,4 @@
-import type { Team, TeamSlug } from '@/types/team';
+import type { Team, TeamNavigationItem, TeamSlug } from '@/types/team';
 
 interface ApiResponse<T> {
   success: boolean;
@@ -18,6 +18,19 @@ export async function getTeamBySlug(slug: TeamSlug): Promise<Team | null> {
 
   if (!response.ok || !result.success || !result.data) {
     throw new Error(result.error ?? 'Failed to fetch team');
+  }
+
+  return result.data;
+}
+
+export async function getTeamsNavigation(): Promise<TeamNavigationItem[]> {
+  const response = await fetch(
+    `${process.env.NEXT_PUBLIC_APP_URL}/api/teams/navigation`,
+  );
+  const result: ApiResponse<Array<TeamNavigationItem>> = await response.json();
+
+  if (!response.ok || !result.success || !result.data) {
+    throw new Error(result.error ?? 'Failed to fetch teams navigation');
   }
 
   return result.data;

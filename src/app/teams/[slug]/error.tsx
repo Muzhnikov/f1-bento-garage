@@ -17,7 +17,7 @@ export default function TeamsPageError({ error, unstable_retry }: ErrorProps) {
         <button
           className={styles.errorButton}
           onClick={() => unstable_retry()}
-          type="button"
+          type='button'
         >
           Try again
         </button>

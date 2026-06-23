@@ -8,7 +8,7 @@ export const teamsMock: Team[] = [
     subtitle: 'The Bulls Are Charging',
     description:
       'Aggressive engineering, ruthless race execution and a new generation of Red Bull speed.',
-    logo: '/images/teams/redbull-logo.png',
+    logo: '/images/teams/redbull-bulls-logo.png',
     teamLink: 'https://www.redbullracing.com/',
     heroPattern: '/images/patterns/redbull-pattern.png',
     theme: {
@@ -79,7 +79,7 @@ export const teamsMock: Team[] = [
     subtitle: 'Maranello Legacy',
     description:
       'The most iconic name in Formula 1, now combining Leclerc’s one-lap speed with Hamilton’s championship experience.',
-    logo: '/images/teams/ferrari-logo.png',
+    logo: '/images/teams/ferrari-horse-logo.png',
     teamLink: 'https://www.ferrari.com/en-EN/formula1',
     heroPattern: '/images/patterns/ferrari-pattern.png',
     theme: {
@@ -90,7 +90,7 @@ export const teamsMock: Team[] = [
       card: '#100506',
     },
     car: {
-      name: 'SF-26 Concept',
+      name: 'SF-26',
       year: '2026 Challenger',
       image: '/images/cars/ferrari-car.jpg',
       specs: [
@@ -166,7 +166,7 @@ export const teamsMock: Team[] = [
       card: '#090D0F',
     },
     car: {
-      name: 'MCL40 Concept',
+      name: 'MCL40',
       year: '2026 Challenger',
       image: '/images/cars/mclaren-car.jpg',
       specs: [

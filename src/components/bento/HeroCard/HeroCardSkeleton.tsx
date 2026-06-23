@@ -12,10 +12,10 @@ export function HeroCardSkeleton() {
           radius={999}
           className={styles.eyebrow}
         />
-        <Skeleton width="60%" height={48} radius={12} />
+        <Skeleton width='60%' height={48} radius={12} />
 
         <Skeleton
-          width="80%"
+          width='80%'
           height={20}
           radius={8}
           className={styles.description}

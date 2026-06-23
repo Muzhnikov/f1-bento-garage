@@ -74,3 +74,5 @@ export interface Team {
   garageStatus: GarageStatus;
   quote: string;
 }
+
+export type TeamNavigationItem = Pick<Team, 'shortName' | 'slug' | 'logo'>;

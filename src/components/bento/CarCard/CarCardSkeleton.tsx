@@ -16,8 +16,8 @@ export function CarCardSkeleton() {
 
         <Skeleton
           className={styles.imageSkeleton}
-          width="100%"
-          height="100%"
+          width='100%'
+          height='100%'
           radius={0}
         />
       </div>

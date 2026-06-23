@@ -30,22 +30,22 @@ export default function NotFoundPage() {
         </div>
 
         <div className={styles.actions}>
-          <Link href="/" className={styles.primaryAction}>
+          <Link href='/' className={styles.primaryAction}>
             Back to home
           </Link>
-          <Link href="/teams/redbull" className={styles.secondaryAction}>
+          <Link href='/teams/redbull' className={styles.secondaryAction}>
             Open garage
           </Link>
         </div>
       </section>
 
-      <section className={styles.visual} aria-hidden="true">
+      <section className={styles.visual} aria-hidden='true'>
         <div className={styles.pointingWrap}>
           <Image
-            src="/images/404/max-pointing.png"
-            alt=""
+            src='/images/404/max-pointing.png'
+            alt=''
             fill
-            sizes="(max-width: 480px) 64vw, (max-width: 768px) 58vw, 26vw"
+            sizes='(max-width: 480px) 64vw, (max-width: 768px) 58vw, 26vw'
             className={styles.pointingImage}
             priority
           />
@@ -53,10 +53,10 @@ export default function NotFoundPage() {
 
         <div className={styles.glassesWrap}>
           <Image
-            src="/images/404/max-glasses.png"
-            alt=""
+            src='/images/404/max-glasses.png'
+            alt=''
             fill
-            sizes="(max-width: 480px) 64vw, (max-width: 768px) 58vw, 38vw"
+            sizes='(max-width: 480px) 64vw, (max-width: 768px) 58vw, 38vw'
             className={styles.glassesImage}
             priority
           />
