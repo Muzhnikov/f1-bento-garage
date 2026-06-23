@@ -1,0 +1,268 @@
+.page {
+  min-height: 100vh;
+  overflow: hidden;
+  background-image: url("/images/404/pattern.svg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 32px 40px;
+}
+
+.headerMark {
+  position: absolute;
+  top: 28px;
+  right: 40px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.markLine {
+  width: 20px;
+  height: 2px;
+  background: #e10600;
+}
+
+.copy {
+  position: relative;
+  z-index: 3;
+  max-width: 720px;
+  padding: 36px 24px;
+  margin-left: clamp(0px, 4vw, 72px);
+}
+
+.eyebrow {
+  margin-bottom: 18px;
+  color: var(--color-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.code {
+  display: flex;
+  gap: clamp(10px, 1vw, 20px);
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(132px, 20vw, 300px);
+  font-weight: 900;
+  font-style: italic;
+  line-height: 0.85;
+}
+
+.codeSolid {
+  color: #f5f7fa;
+  text-shadow: 0 12px 34px rgba(255, 255, 255, 0.25);
+}
+
+.codeOutline {
+  color: transparent;
+  -webkit-text-stroke: 3px #e10600;
+  text-shadow: 0 0 24px rgba(225, 6, 0, 0.24);
+}
+
+.title {
+  margin-top: 20px;
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(36px, 5vw, 68px);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.description {
+  margin-top: 24px;
+  display: grid;
+  gap: 8px;
+  color: rgba(247, 247, 247, 0.72);
+  font-size: 20px;
+  line-height: 1.45;
+}
+
+.highlight {
+  margin-top: 6px;
+  color: #e10600;
+  font-weight: 700;
+}
+
+.actions {
+  margin-top: 34px;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.primaryAction,
+.secondaryAction {
+  min-width: 210px;
+  height: 52px;
+  padding: 0 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 8px;
+  border: 1px solid rgba(140, 170, 220, 0.24);
+  font-size: 16px;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  transition: all 0.2s ease;
+}
+
+.primaryAction {
+  background: linear-gradient(135deg, #e10600 0%, #ff4a2c 100%);
+  box-shadow: 0 18px 44px rgba(225, 6, 0, 0.22);
+}
+
+.secondaryAction {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.primaryAction:hover,
+.secondaryAction:hover {
+  transform: translateY(-2px);
+}
+
+.primaryAction:hover {
+  box-shadow: 0 20px 50px rgba(225, 6, 0, 0.3);
+}
+
+.secondaryAction:hover {
+  border-color: rgba(247, 247, 247, 0.34);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.visual {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.glassesWrap,
+.pointingWrap {
+  position: absolute;
+}
+
+.glassesWrap {
+  position: absolute;
+  z-index: 3;
+  right: 16vw;
+  bottom: -8vh;
+  width: min(38vw, 620px);
+  aspect-ratio: 0.68;
+}
+
+.pointingWrap {
+  z-index: 2;
+  right: 5vw;
+  bottom: 15vh;
+  width: min(26vw, 450px);
+  aspect-ratio: 0.68;
+  transform: rotate(5deg);
+}
+
+.glassesImage,
+.pointingImage {
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 10px 25px rgba(0, 0, 0, 0.72));
+}
+
+.pointingImage {
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.82) 88%,
+    rgba(0, 0, 0, 0.35) 95%,
+    transparent 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    #000 0%,
+    #000 78%,
+    rgba(0, 0, 0, 0.82) 88%,
+    rgba(0, 0, 0, 0.35) 95%,
+    transparent 100%
+  );
+}
+
+@media (max-width: 768px) {
+  .page {
+    min-height: 100dvh;
+    padding: 28px 20px 0;
+    align-items: start;
+    justify-content: center;
+  }
+
+  .headerMark,
+  .eyebrow {
+    display: none;
+  }
+
+  .copy {
+    width: 100%;
+    max-width: 420px;
+    margin: 0 auto;
+    padding: 24px 0 0;
+    text-align: center;
+  }
+
+  .code {
+    justify-content: center;
+    gap: 6px;
+  }
+
+  .description {
+    margin-top: 14px;
+    gap: 4px;
+    font-size: 14px;
+    line-height: 1.35;
+  }
+
+  .highlight {
+    font-size: 15px;
+  }
+
+  .actions {
+    margin-top: 22px;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .primaryAction,
+  .secondaryAction {
+    width: min(100%, 280px);
+    min-width: 0;
+    height: 46px;
+    font-size: 14px;
+  }
+
+  .visual {
+    z-index: 2;
+  }
+
+  .glassesWrap {
+    right: auto;
+    left: -5vw;
+    bottom: -5vh;
+    width: 58vw;
+    max-width: 260px;
+  }
+
+  .pointingWrap {
+    right: -8vw;
+    bottom: -3vh;
+    width: 58vw;
+    max-width: 260px;
+    transform: none;
+  }
+}
