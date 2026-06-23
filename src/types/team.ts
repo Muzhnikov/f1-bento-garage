@@ -64,6 +64,7 @@ export interface Team {
   subtitle: string;
   description: string;
   logo: string;
+  fullLogo: string;
   teamLink: string;
   heroPattern: string;
   theme: TeamTheme;

@@ -1,0 +1,19 @@
+.logoCard {
+  min-height: 200px;
+  border: 1px solid var(--team-primary);
+}
+
+.logoCard::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 18px var(--team-primary),
+    inset 0 0 36px var(--team-primary);
+}
+
+.logo {
+  object-fit: contain;
+  padding: 36px;
+}
