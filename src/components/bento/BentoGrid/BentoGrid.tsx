@@ -1,10 +1,13 @@
 import type { CSSProperties } from 'react';
+
 import { CarCard } from '@/components/bento/CarCard/CarCard';
 import DriverCard from '@/components/bento/DriverCard/DriverCard';
 import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
 import LogoCard from '@/components/bento/LogoCard/LogoCard';
 import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
 import type { Team, TeamNavigationItem } from '@/types/team';
+
+import styles from './BentoGrid.module.css';
 
 interface BentoGridProps {
   team: Team;
@@ -14,7 +17,7 @@ interface BentoGridProps {
 export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
   return (
     <main
-      // className={styles.bento}
+      className={styles.bento}
       style={
         {
           '--team-primary': team.theme.primary,
@@ -25,12 +28,35 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
         } as CSSProperties
       }
     >
-      <HeroCard team={team} />
-      <CarCard car={team.car} />
-      <TeamsNavigationCard currentSlug={team.slug} items={teamsNavigation} />
-      <LogoCard fullLogo={team.fullLogo} />
-      <DriverCard driver={team.drivers[0]} />
-      <DriverCard driver={team.drivers[1]} />
+      <div className={styles.hero}>
+        <HeroCard team={team} />
+      </div>
+
+      <div className={styles.car}>
+        <CarCard car={team.car} />
+      </div>
+
+      <div className={styles.logo}>
+        <LogoCard fullLogo={team.fullLogo} />
+      </div>
+
+      <div className={styles.nav}>
+        <TeamsNavigationCard currentSlug={team.slug} items={teamsNavigation} />
+      </div>
+
+      <div className={styles.driverOne}>
+        <DriverCard driver={team.drivers[0]} />
+      </div>
+
+      <div className={styles.driverTwo}>
+        <DriverCard driver={team.drivers[1]} />
+      </div>
+
+      <div className={styles.stats} />
+      <div className={styles.telemetry} />
+      <div className={styles.garage} />
+      <div className={styles.quote} />
+      <div className={styles.raceBar} />
     </main>
   );
 }

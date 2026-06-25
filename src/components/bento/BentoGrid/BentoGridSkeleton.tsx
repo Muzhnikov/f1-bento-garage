@@ -4,17 +4,34 @@ import { HeroCardSkeleton } from '@/components/bento/HeroCard/HeroCardSkeleton';
 import LogoCardSkeleton from '@/components/bento/LogoCard/LogoCardSkeleton';
 import TeamsNavigationSkeleton from '@/components/bento/TeamsNavigation/TeamsNavigationSkeleton';
 
+import styles from './BentoGrid.module.css';
+
 export default function BentoGridSkeleton() {
   return (
-    <main
-    // className={styles.bento}
-    >
-      <HeroCardSkeleton />
-      <CarCardSkeleton />
-      <TeamsNavigationSkeleton />
-      <LogoCardSkeleton />
-      <DriverCardSkeleton />
-      <DriverCardSkeleton />
+    <main className={styles.bento}>
+      <div className={styles.hero}>
+        <HeroCardSkeleton />
+      </div>
+
+      <div className={styles.car}>
+        <CarCardSkeleton />
+      </div>
+
+      <div className={styles.logo}>
+        <LogoCardSkeleton />
+      </div>
+
+      <div className={styles.nav}>
+        <TeamsNavigationSkeleton />
+      </div>
+
+      <div className={styles.driverOne}>
+        <DriverCardSkeleton />
+      </div>
+
+      <div className={styles.driverTwo}>
+        <DriverCardSkeleton />
+      </div>
     </main>
   );
 }

@@ -1,0 +1,129 @@
+.bento {
+  min-height: 100vh;
+  padding: 12px;
+  display: grid;
+  gap: 12px;
+
+  grid-template-columns: repeat(12, 1fr);
+  grid-template-rows:
+    minmax(240px, 1fr)
+    minmax(150px, 0.3fr)
+    minmax(320px, 1.5fr)
+    minmax(240px, 1fr)
+    64px;
+
+  grid-template-areas:
+    "hero hero hero hero hero hero logo logo logo nav nav nav"
+    "hero hero hero hero hero hero driverOne driverOne driverOne driverTwo driverTwo driverTwo"
+    "car  car  car  car  car  car  driverOne driverOne driverOne driverTwo driverTwo driverTwo"
+    "stats stats stats telemetry telemetry telemetry garage garage garage quote quote quote"
+    "raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar";
+}
+
+.hero {
+  grid-area: hero;
+}
+
+.car {
+  grid-area: car;
+}
+
+.logo {
+  grid-area: logo;
+}
+
+.nav {
+  grid-area: nav;
+}
+
+.driverOne {
+  grid-area: driverOne;
+}
+
+.driverTwo {
+  grid-area: driverTwo;
+}
+
+.stats {
+  grid-area: stats;
+}
+
+.telemetry {
+  grid-area: telemetry;
+}
+
+.garage {
+  grid-area: garage;
+}
+
+.quote {
+  grid-area: quote;
+}
+
+.raceBar {
+  grid-area: raceBar;
+}
+
+.hero,
+.car,
+.logo,
+.nav,
+.driverOne,
+.driverTwo,
+.stats,
+.telemetry,
+.garage,
+.quote,
+.raceBar {
+  min-width: 0;
+  min-height: 0;
+}
+
+.stats,
+.telemetry,
+.garage,
+.quote,
+.raceBar {
+  border-radius: var(--radius-lg);
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.025);
+}
+
+@media (max-width: 1200px) {
+  .bento {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    grid-template-rows: auto;
+    grid-template-areas:
+      "hero hero hero hero hero hero"
+      "car car car car car car"
+      "logo logo logo nav nav nav"
+      "driverOne driverOne driverOne driverTwo driverTwo driverTwo"
+      "stats stats stats telemetry telemetry telemetry"
+      "garage garage garage quote quote quote"
+      "raceBar raceBar raceBar raceBar raceBar raceBar";
+  }
+}
+
+@media (max-width: 768px) {
+  .bento {
+    padding: 10px;
+    gap: 10px;
+    grid-template-columns: 1fr;
+    grid-template-areas:
+      "hero"
+      "logo"
+      "nav"
+      "car"
+      "driverOne"
+      "driverTwo"
+      "stats"
+      "telemetry"
+      "garage"
+      "quote"
+      "raceBar";
+  }
+  .driverOne,
+  .driverTwo {
+    min-height: 400px;
+  }
+}
