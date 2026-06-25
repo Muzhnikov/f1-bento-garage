@@ -1,0 +1,123 @@
+.card {
+  min-height: 420px;
+  padding: 0;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      transparent,
+      rgba(0, 0, 0, 0.3) 33%,
+      rgba(0, 0, 0, 0.75) 100%
+    ),
+    radial-gradient(
+      circle at 0% 50%,
+      color-mix(in srgb, var(--team-primary) 33%, transparent),
+      transparent 50%
+    ),
+    linear-gradient(
+      135deg,
+      color-mix(in srgb, var(--team-primary) 33%, transparent),
+      transparent 33%
+    );
+}
+
+.image {
+  object-fit: cover;
+  object-position: top;
+}
+
+.number {
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  z-index: 3;
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(54px, 5vw, 76px);
+  font-weight: 900;
+  line-height: 0.8;
+}
+
+.number::after {
+  content: "";
+  display: block;
+  width: 34px;
+  height: 4px;
+  background: var(--team-primary);
+  margin-top: 10px;
+  margin-left: auto;
+  border-radius: 999px;
+  box-shadow: 0 0 10px 2px var(--team-primary);
+}
+
+.content {
+  position: relative;
+  z-index: 3;
+  padding: 28px;
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  justify-content: end;
+}
+
+.name {
+  color: var(--color-secondary);
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.surname {
+  margin: 2px 0 10px;
+  font-family: var(--font-exo), sans-serif;
+  color: #f5f7fa;
+  font-size: clamp(32px, 3vw, 46px);
+  font-weight: 900;
+  line-height: 0.9;
+  text-transform: uppercase;
+}
+
+.description {
+  max-width: 280px;
+  color: var(--color-secondary);
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.link {
+  margin-top: 22px;
+  min-height: 46px;
+  padding: 0 16px 0 18px;
+  border-radius: 8px;
+  border: 1px solid var(--team-primary);
+  background: rgba(255, 255, 255, 0.04);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+  font-size: 12px;
+  font-weight: 900;
+
+  transition: all 0.2s ease;
+}
+
+.link:hover {
+  transform: translateY(-2px);
+  border-color: var(--team-primary);
+  background: color-mix(
+    in srgb,
+    var(--team-primary) 15%,
+    rgba(255, 255, 255, 0.04)
+  );
+}
+
+.arrow {
+  color: var(--team-primary);
+}
