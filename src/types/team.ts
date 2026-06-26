@@ -22,7 +22,7 @@ export interface TeamStat {
   label: string;
   value: string;
   unit?: string;
-  variant?: 'default' | 'blue' | 'red' | 'yellow' | 'orange';
+  variant: 'default' | 'blue' | 'red' | 'yellow' | 'orange';
 }
 
 export interface TelemetryItem {

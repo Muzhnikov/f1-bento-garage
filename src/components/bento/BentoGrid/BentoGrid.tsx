@@ -4,6 +4,7 @@ import { CarCard } from '@/components/bento/CarCard/CarCard';
 import DriverCard from '@/components/bento/DriverCard/DriverCard';
 import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
 import LogoCard from '@/components/bento/LogoCard/LogoCard';
+import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsCard';
 import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
 import type { Team, TeamNavigationItem } from '@/types/team';
 
@@ -52,7 +53,9 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
         <DriverCard driver={team.drivers[1]} />
       </div>
 
-      <div className={styles.stats} />
+      <div className={styles.stats}>
+        <TeamStatsCard stats={team.stats} />
+      </div>
       <div className={styles.telemetry} />
       <div className={styles.garage} />
       <div className={styles.quote} />

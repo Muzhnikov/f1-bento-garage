@@ -9,7 +9,7 @@
     minmax(240px, 1fr)
     minmax(150px, 0.3fr)
     minmax(320px, 1.5fr)
-    minmax(240px, 1fr)
+    minmax(240px, 0.9fr)
     64px;
 
   grid-template-areas:

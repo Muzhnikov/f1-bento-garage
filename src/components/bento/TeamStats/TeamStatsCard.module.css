@@ -1,0 +1,102 @@
+.item[data-variant="red"] {
+  --stat-color: #e10600;
+}
+
+.item[data-variant="blue"] {
+  --stat-color: #2f8cff;
+}
+
+.item[data-variant="yellow"] {
+  --stat-color: #ffd400;
+}
+
+.item[data-variant="orange"] {
+  --stat-color: #ff8000;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+  overflow-x: auto;
+  padding: 4px 0;
+  scrollbar-width: thin;
+  scrollbar-color: var(--team-primary) transparent;
+}
+
+.card::-webkit-scrollbar {
+  height: 4px;
+}
+
+.card::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.card::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--team-primary);
+}
+
+.item {
+  border: 1px solid color-mix(in srgb, var(--stat-color) 50%, transparent);
+  border-radius: 12px;
+  padding: 16px 12px;
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stat-color) 25%, transparent),
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow: inset 0 0 25px
+    color-mix(in srgb, var(--stat-color) 15%, transparent);
+  display: grid;
+  grid-auto-rows: 36px auto;
+  justify-items: center;
+  transition: all 0.2s ease;
+  min-width: 80px;
+}
+
+.item:hover {
+  transform: translateY(-2px);
+  border-color: var(--stat-color);
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--stat-color) 30%, transparent),
+    rgba(255, 255, 255, 0.03)
+  );
+}
+
+.content {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+}
+
+.value {
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(16px, 1.5vw, 28px);
+  font-weight: 800;
+  letter-spacing: -0.04em;
+}
+
+.label {
+  color: var(--stat-color);
+  text-transform: uppercase;
+  text-align: center;
+  margin-top: 6px;
+  font-size: 12px;
+  font-weight: 900;
+}
+.unit {
+  font-size: 10px;
+  font-weight: 700;
+  color: var(--color-secondary);
+  text-align: center;
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

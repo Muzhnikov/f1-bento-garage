@@ -16,12 +16,7 @@ export default function TeamsNavigationCard({
   items,
 }: TeamsNavigationCardProps) {
   return (
-    <Card className={styles.card}>
-      <header className={styles.header}>
-        <p className={styles.eyebrow}>Team select</p>
-        <span className={styles.accent} />
-      </header>
-
+    <Card className={styles.card} header={'Team select'}>
       <nav className={styles.list}>
         {items.map((item) => {
           const isActive = item.slug === currentSlug;

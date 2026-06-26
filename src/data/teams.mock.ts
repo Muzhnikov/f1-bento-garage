@@ -56,7 +56,7 @@ export const teamsMock: Team[] = [
       { label: 'Wins', value: '120+', variant: 'red' },
       { label: 'Podiums', value: '290+', variant: 'blue' },
       { label: 'Top Speed', value: '354.6', unit: 'km/h', variant: 'yellow' },
-      { label: 'Fastest Pit Stop', value: '1.91', unit: 'sec', variant: 'red' },
+      { label: 'Fastest Pit Stop', value: '1.82', unit: 'sec', variant: 'red' },
     ],
     telemetry: [
       { label: 'Speed', value: 93 },
@@ -130,7 +130,7 @@ export const teamsMock: Team[] = [
       { label: 'Top Speed', value: '352.8', unit: 'km/h', variant: 'red' },
       {
         label: 'Fastest Pit Stop',
-        value: '2.08',
+        value: '1.93',
         unit: 'sec',
         variant: 'yellow',
       },
@@ -207,7 +207,7 @@ export const teamsMock: Team[] = [
       { label: 'Top Speed', value: '355.1', unit: 'km/h', variant: 'orange' },
       {
         label: 'Fastest Pit Stop',
-        value: '2.01',
+        value: '1.80',
         unit: 'sec',
         variant: 'blue',
       },
