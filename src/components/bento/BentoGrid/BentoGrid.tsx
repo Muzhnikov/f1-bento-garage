@@ -6,8 +6,8 @@ import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
 import LogoCard from '@/components/bento/LogoCard/LogoCard';
 import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsCard';
 import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
+import TelemetryCard from '@/components/bento/TelemetryCard/TelemetryCard';
 import type { Team, TeamNavigationItem } from '@/types/team';
-
 import styles from './BentoGrid.module.css';
 
 interface BentoGridProps {
@@ -56,7 +56,9 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
       <div className={styles.stats}>
         <TeamStatsCard stats={team.stats} />
       </div>
-      <div className={styles.telemetry} />
+      <div className={styles.telemetry}>
+        <TelemetryCard telemetry={team.telemetry} />
+      </div>
       <div className={styles.garage} />
       <div className={styles.quote} />
       <div className={styles.raceBar} />

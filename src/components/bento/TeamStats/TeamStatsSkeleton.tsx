@@ -1,4 +1,4 @@
-import { Card } from '@/components/ui/Card/Card';
+import { CardSkeleton } from '@/components/ui/Card/CardSkeleton';
 import Skeleton from '@/components/ui/Skeleton/Skeleton';
 
 import styles from './TeamStatsCard.module.css';
@@ -21,12 +21,12 @@ function StatItemSkeleton() {
 
 export default function TeamStatsCard() {
   return (
-    <Card header='Team stats' className={styles.card}>
+    <CardSkeleton className={styles.card}>
       <div className={styles.grid}>
         {SKELETON_KEYS.map((key) => (
           <StatItemSkeleton key={key} />
         ))}
       </div>
-    </Card>
+    </CardSkeleton>
   );
 }

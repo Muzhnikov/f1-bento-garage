@@ -4,6 +4,7 @@ import { HeroCardSkeleton } from '@/components/bento/HeroCard/HeroCardSkeleton';
 import LogoCardSkeleton from '@/components/bento/LogoCard/LogoCardSkeleton';
 import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsSkeleton';
 import TeamsNavigationSkeleton from '@/components/bento/TeamsNavigation/TeamsNavigationSkeleton';
+import TelemetryCardSkeleton from '@/components/bento/TelemetryCard/TelemetryCardSkeleton';
 
 import styles from './BentoGrid.module.css';
 
@@ -36,6 +37,10 @@ export default function BentoGridSkeleton() {
 
       <div className={styles.stats}>
         <TeamStatsCard />
+      </div>
+
+      <div className={styles.telemetry}>
+        <TelemetryCardSkeleton />
       </div>
     </main>
   );

@@ -1,0 +1,79 @@
+.grid {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  align-content: space-between;
+  gap: 16px;
+}
+
+.item {
+  --bar-color: var(--team-primary);
+  display: grid;
+  grid-template-columns: 90px minmax(90px, 1fr) 40px;
+  align-items: center;
+  gap: 14px;
+}
+
+.label {
+  color: var(--color-secondary);
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  font-weight: 800;
+}
+
+.value {
+  font-size: 14px;
+  font-weight: 900;
+  text-align: right;
+}
+
+.track {
+  position: relative;
+  height: 7px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: rgba(140, 170, 220, 0.14);
+}
+
+.fill {
+  position: absolute;
+  inset: 0;
+  width: 0;
+  border-radius: inherit;
+  background: var(--bar-color);
+  box-shadow: 0 0 16px color-mix(in srgb, var(--bar-color) 50%, transparent);
+  animation: telemetry-fill 1s ease-out forwards;
+}
+
+.item[data-label="Speed"] {
+  --bar-color: #ffd400;
+}
+
+.item[data-label="Tyre Life"] {
+  --bar-color: #2f8cff;
+}
+
+.item[data-label="ERS"] {
+  --bar-color: #e10600;
+}
+
+.item[data-label="Downforce"] {
+  --bar-color: #c9d2df;
+}
+
+@keyframes telemetry-fill {
+  from {
+    width: 0;
+  }
+  to {
+    width: var(--value);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fill {
+    width: var(--value);
+    animation: none;
+  }
+}
