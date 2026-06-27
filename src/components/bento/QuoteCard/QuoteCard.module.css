@@ -1,0 +1,57 @@
+.card {
+  padding: 0;
+}
+
+.pattern {
+  position: absolute;
+  inset: 0;
+  background-image: var(--team-pattern);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+}
+
+.content {
+  position: relative;
+  height: 100%;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.quoteMark {
+  color: var(--team-secondary);
+  font-family: var(--font-exo), sans-serif;
+  font-size: 68px;
+  font-weight: 900;
+  line-height: 0.4;
+}
+
+.quote {
+  max-width: 300px;
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(26px, 2.2vw, 36px);
+  font-weight: 900;
+  line-height: 1;
+  letter-spacing: -0.04em;
+}
+
+.teamName {
+  color: var(--team-secondary);
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  margin-top: 18px;
+}
+
+@media (max-width: 768px) {
+  .content {
+    padding: 24px;
+  }
+
+  .quote {
+    max-width: 360px;
+  }
+}

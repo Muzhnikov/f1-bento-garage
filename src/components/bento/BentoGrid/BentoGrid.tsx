@@ -4,6 +4,7 @@ import { CarCard } from '@/components/bento/CarCard/CarCard';
 import DriverCard from '@/components/bento/DriverCard/DriverCard';
 import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
 import LogoCard from '@/components/bento/LogoCard/LogoCard';
+import QuoteCard from '@/components/bento/QuoteCard/QuoteCard';
 import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsCard';
 import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
 import TelemetryCard from '@/components/bento/TelemetryCard/TelemetryCard';
@@ -26,6 +27,7 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
           '--team-accent': team.theme.accent,
           '--team-bg': team.theme.background,
           '--team-card': team.theme.card,
+          '--team-pattern': `url(/images/patterns/${team.slug}-pattern.svg)`,
         } as CSSProperties
       }
     >
@@ -56,11 +58,16 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
       <div className={styles.stats}>
         <TeamStatsCard stats={team.stats} />
       </div>
+
       <div className={styles.telemetry}>
         <TelemetryCard telemetry={team.telemetry} />
       </div>
+
       <div className={styles.garage} />
-      <div className={styles.quote} />
+
+      <div className={styles.quote}>
+        <QuoteCard quote={team.quote} name={team.name} />
+      </div>
       <div className={styles.raceBar} />
     </main>
   );

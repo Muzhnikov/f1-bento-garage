@@ -2,6 +2,7 @@ import { CarCardSkeleton } from '@/components/bento/CarCard/CarCardSkeleton';
 import DriverCardSkeleton from '@/components/bento/DriverCard/DriverCardSkeleton';
 import { HeroCardSkeleton } from '@/components/bento/HeroCard/HeroCardSkeleton';
 import LogoCardSkeleton from '@/components/bento/LogoCard/LogoCardSkeleton';
+import QuoteCardSkeleton from '@/components/bento/QuoteCard/QuoteCardSkeleton';
 import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsSkeleton';
 import TeamsNavigationSkeleton from '@/components/bento/TeamsNavigation/TeamsNavigationSkeleton';
 import TelemetryCardSkeleton from '@/components/bento/TelemetryCard/TelemetryCardSkeleton';
@@ -41,6 +42,10 @@ export default function BentoGridSkeleton() {
 
       <div className={styles.telemetry}>
         <TelemetryCardSkeleton />
+      </div>
+
+      <div className={styles.quote}>
+        <QuoteCardSkeleton />
       </div>
     </main>
   );
