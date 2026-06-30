@@ -1,0 +1,146 @@
+.card {
+  container-type: inline-size;
+  background: radial-gradient(
+    circle at top right,
+    color-mix(in srgb, var(--team-primary) 25%, transparent),
+    transparent 50%
+  );
+  display: flex;
+  flex-direction: column;
+}
+
+.live {
+  position: absolute;
+  top: 24px;
+  right: 20px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: #67db7c;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.liveDot {
+  width: 6px;
+  height: 6px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 12px currentColor;
+}
+
+.grid {
+  --garage-accent: rgba(255, 255, 255, 0.05);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  scrollbar-width: thin;
+  padding-right: 4px;
+  scrollbar-color: var(--team-primary) transparent;
+  flex: 1;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 42px minmax(0, 1fr);
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  border-radius: 10px;
+  border: 1px solid
+    color-mix(in srgb, var(--garage-accent) 20%, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--garage-accent) 10%, rgba(255, 255, 255, 0.015)),
+    rgba(255, 255, 255, 0.03)
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.05),
+    inset 0 0 20px color-mix(in srgb, var(--garage-accent) 7%, transparent);
+}
+
+.iconWrap {
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 14px;
+  color: var(--garage-accent);
+  background: color-mix(
+    in srgb,
+    var(--garage-accent) 12%,
+    rgba(255, 255, 255, 0.02)
+  );
+  box-shadow:
+    inset 0 0 0 1px color-mix(in srgb, var(--garage-accent) 33%, transparent),
+    0 0 20px color-mix(in srgb, var(--garage-accent) 12%, transparent);
+}
+
+.tyreBadge {
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  border: 2px solid currentColor;
+  font-family: var(--font-exo), sans-serif;
+  font-size: 15px;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.copy {
+  display: grid;
+  gap: 2px;
+}
+
+.label {
+  color: var(--color-secondary);
+  font-size: 10px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.value {
+  font-family: var(--font-exo), sans-serif;
+  font-size: clamp(14px, 1.3vw, 18px);
+  font-weight: 900;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+  text-wrap: balance;
+}
+
+.subvalue {
+  color: var(--color-secondary);
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.grid::-webkit-scrollbar {
+  width: 4px;
+}
+
+.grid::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.grid::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--team-primary) 75%, transparent);
+}
+
+@container (max-width: 340px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}

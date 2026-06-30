@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 
 import { CarCard } from '@/components/bento/CarCard/CarCard';
 import DriverCard from '@/components/bento/DriverCard/DriverCard';
+import GarageCard from '@/components/bento/GarageCard/GarageCard';
 import { HeroCard } from '@/components/bento/HeroCard/HeroCard';
 import LogoCard from '@/components/bento/LogoCard/LogoCard';
 import QuoteCard from '@/components/bento/QuoteCard/QuoteCard';
@@ -63,7 +64,9 @@ export default function BentoGrid({ team, teamsNavigation }: BentoGridProps) {
         <TelemetryCard telemetry={team.telemetry} />
       </div>
 
-      <div className={styles.garage} />
+      <div className={styles.garage}>
+        <GarageCard status={team.garageStatus} />
+      </div>
 
       <div className={styles.quote}>
         <QuoteCard quote={team.quote} name={team.name} />
