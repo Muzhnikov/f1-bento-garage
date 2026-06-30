@@ -65,10 +65,13 @@ export const teamsMock: Team[] = [
       { label: 'Downforce', value: 88 },
     ],
     garageStatus: {
-      tyreCompound: 'Soft',
-      raceMode: 'Attack',
-      weather: '24°C Clear',
-      pitStopTime: '1.91s',
+      tyreCompound: 'soft',
+      raceMode: 'qualify',
+      weather: {
+        temperatureC: 23,
+        condition: 'clear',
+      },
+      pitStopTime: '1.82s',
     },
     quote: 'Built to hunt. Engineered to win.',
   },
@@ -79,7 +82,7 @@ export const teamsMock: Team[] = [
     shortName: 'Ferrari',
     subtitle: 'Maranello Legacy',
     description:
-      'The most iconic name in Formula 1, now combining Leclerc’s one-lap speed with Hamilton’s championship experience.',
+      "The most iconic name in Formula 1, now combining Leclerc's one-lap speed with Hamilton's championship experience.",
     logo: '/images/teams/ferrari-horse-logo.png',
     fullLogo: '/images/teams/ferrari-logo.png',
     teamLink: 'https://www.ferrari.com/en-EN/formula1',
@@ -142,9 +145,12 @@ export const teamsMock: Team[] = [
       { label: 'Downforce', value: 91 },
     ],
     garageStatus: {
-      tyreCompound: 'Medium',
-      raceMode: 'Race',
-      weather: '27°C Clear',
+      tyreCompound: 'medium',
+      raceMode: 'race',
+      weather: {
+        temperatureC: 27,
+        condition: 'partly-cloudy',
+      },
       pitStopTime: '2.08s',
     },
     quote: 'Passion, pressure and pure racing heritage.',
@@ -219,9 +225,12 @@ export const teamsMock: Team[] = [
       { label: 'Downforce', value: 87 },
     ],
     garageStatus: {
-      tyreCompound: 'Soft',
-      raceMode: 'Push',
-      weather: '22°C Clear',
+      tyreCompound: 'hard',
+      raceMode: 'push',
+      weather: {
+        temperatureC: 22,
+        condition: 'drizzle',
+      },
       pitStopTime: '2.01s',
     },
     quote: 'The future is papaya.',

@@ -30,10 +30,27 @@ export interface TelemetryItem {
   value: number;
 }
 
+export type TyreCompound = 'intermediate' | 'wet' | 'soft' | 'medium' | 'hard';
+
+export type RaceMode = 'qualify' | 'race' | 'push' | 'attack';
+
+export type WeatherCondition =
+  | 'clear'
+  | 'partly-cloudy'
+  | 'cloudy'
+  | 'drizzle'
+  | 'rain'
+  | 'storm';
+
+export interface GarageWeather {
+  temperatureC: number;
+  condition: WeatherCondition;
+}
+
 export interface GarageStatus {
-  tyreCompound: string;
-  raceMode: string;
-  weather: string;
+  tyreCompound: TyreCompound;
+  raceMode: RaceMode;
+  weather: GarageWeather;
   pitStopTime: string;
 }
 
