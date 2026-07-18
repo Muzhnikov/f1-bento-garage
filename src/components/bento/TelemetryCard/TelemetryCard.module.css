@@ -40,6 +40,9 @@
   border-radius: inherit;
   background: var(--bar-color);
   box-shadow: 0 0 16px color-mix(in srgb, var(--bar-color) 50%, transparent);
+}
+
+.grid[data-animated="true"] .fill {
   animation: telemetry-fill 1s ease-out forwards;
 }
 
@@ -69,7 +72,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .fill {
+  .grid[data-animated="true"] .fill {
     width: var(--value);
     animation: none;
   }

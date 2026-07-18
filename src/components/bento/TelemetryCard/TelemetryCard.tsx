@@ -1,5 +1,8 @@
-import type { CSSProperties } from 'react';
+'use client';
+
+import { type CSSProperties, useEffect, useState } from 'react';
 import { Card } from '@/components/ui/Card/Card';
+import useElementOnScreen from '@/hooks/useElementOnScreen';
 import type { TelemetryItem } from '@/types/team';
 
 import styles from './TelemetryCard.module.css';
@@ -25,9 +28,22 @@ function TelemetryPart({ label, value }: TelemetryItem) {
 }
 
 export default function TelemetryCard({ telemetry }: TelemetryCardProps) {
+  const [containerRef, isVisible] = useElementOnScreen();
+  const [hasAnimated, setHasAnimated] = useState(false);
+
+  useEffect(() => {
+    if (isVisible) {
+      setHasAnimated(true);
+    }
+  }, [isVisible]);
+
   return (
     <Card header='Telemetry' className={styles.card}>
-      <div className={styles.grid}>
+      <div
+        ref={containerRef}
+        className={styles.grid}
+        data-animated={hasAnimated}
+      >
         {telemetry.map((item) => (
           <TelemetryPart key={item.label} {...item} />
         ))}

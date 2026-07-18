@@ -9,11 +9,8 @@ export default function TeamsNavigationSkeleton() {
   return (
     <CardSkeleton className={styles.card}>
       <div className={styles.list}>
-        {SKELETON_KEYS.map((key, index) => (
-          <div
-            key={key}
-            className={index === 0 ? styles.itemActive : styles.item}
-          >
+        {SKELETON_KEYS.map((key) => (
+          <div key={key} className={styles.item}>
             <Skeleton width={90} height={16} radius={8} />
             <Skeleton width={24} height={24} circle />
           </div>
