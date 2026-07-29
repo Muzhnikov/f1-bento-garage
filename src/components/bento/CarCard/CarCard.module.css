@@ -1,7 +1,7 @@
 .carCard {
   display: flex;
   min-height: 100%;
-  padding: 0;
+  --card-padding: 0;
 }
 
 .imageSide {

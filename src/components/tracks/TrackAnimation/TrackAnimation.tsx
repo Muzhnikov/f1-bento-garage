@@ -12,6 +12,7 @@ interface TrackAnimationProps {
   className?: string;
   duration?: number;
   loop?: boolean;
+  withCar?: boolean;
 }
 
 export default function TrackAnimation({
@@ -21,21 +22,25 @@ export default function TrackAnimation({
   className = '',
   duration = 5000,
   loop = false,
+  withCar = true,
 }: TrackAnimationProps) {
   const trackRef = useRef<SVGPathElement | null>(null);
   const carRef = useRef<HTMLDivElement | null>(null);
 
   useEffect(() => {
-    if (!trackRef.current || !carRef.current) {
+    if (!trackRef.current) {
       return;
     }
 
-    const carAnimation = animate(carRef.current, {
-      ease: 'linear',
-      duration,
-      loop: loop,
-      ...svg.createMotionPath(trackRef.current),
-    });
+    const carAnimation =
+      withCar && carRef.current
+        ? animate(carRef.current, {
+            ease: 'linear',
+            duration,
+            loop: loop,
+            ...svg.createMotionPath(trackRef.current),
+          })
+        : null;
 
     const drawAnimation = animate(svg.createDrawable(trackRef.current), {
       draw: '0 1',
@@ -45,10 +50,10 @@ export default function TrackAnimation({
     });
 
     return () => {
-      carAnimation.pause();
+      carAnimation?.pause();
       drawAnimation.pause();
     };
-  }, [duration, loop]);
+  }, [duration, loop, withCar]);
 
   return (
     <div className={`${styles.wrapper} ${className}`}>
@@ -65,7 +70,7 @@ export default function TrackAnimation({
         <path ref={trackRef} className={styles.track} d={path} />
       </svg>
 
-      <div ref={carRef} className={styles.car} />
+      {withCar && <div ref={carRef} className={styles.car} />}
     </div>
   );
 }
