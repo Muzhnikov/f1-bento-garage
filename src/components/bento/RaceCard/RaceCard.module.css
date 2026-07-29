@@ -1,0 +1,127 @@
+.card {
+  --card-padding: 5px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex: 1;
+}
+
+.meta,
+.details {
+  display: flex;
+  align-items: center;
+}
+
+.meta {
+  gap: 10px;
+}
+
+.details {
+  gap: 24px;
+}
+
+.label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.divider {
+  width: 2px;
+  height: 64px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0) 0%,
+    rgba(255, 255, 255, 0.35) 50%,
+    rgba(255, 255, 255, 0) 100%
+  );
+  transform: skewX(-25deg);
+  flex-shrink: 0;
+}
+
+.raceName {
+  font-size: 13px;
+  font-weight: 400;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  letter-spacing: 0.05em;
+}
+
+.country {
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.circuit {
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--team-primary);
+}
+
+.track {
+  height: 60px;
+  transform: rotate(25deg);
+  flex-shrink: 0;
+}
+
+.trackAnimation {
+  height: 100%;
+  width: 100%;
+}
+
+.date {
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--color-secondary);
+  white-space: nowrap;
+}
+
+@media (max-width: 1200px) {
+  .card {
+    --card-padding: 6px 20px;
+  }
+
+  .section {
+    gap: 24px;
+  }
+
+  .track {
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .card {
+    --card-padding: 16px;
+  }
+
+  .section {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px 18px;
+  }
+
+  .meta,
+  .details {
+    justify-content: center;
+  }
+
+  .track {
+    height: 96px;
+  }
+
+  .divider {
+    height: 30px;
+  }
+}

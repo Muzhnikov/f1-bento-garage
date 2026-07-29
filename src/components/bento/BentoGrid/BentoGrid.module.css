@@ -8,7 +8,7 @@
   grid-template-rows:
     minmax(240px, 1fr)
     minmax(150px, 0.3fr)
-    minmax(320px, 1.5fr)
+    minmax(300px, 1.2fr)
     minmax(240px, 0.9fr)
     64px;
 
@@ -17,7 +17,7 @@
     "hero hero hero hero hero hero driverOne driverOne driverOne driverTwo driverTwo driverTwo"
     "car  car  car  car  car  car  driverOne driverOne driverOne driverTwo driverTwo driverTwo"
     "stats stats stats telemetry telemetry telemetry garage garage garage quote quote quote"
-    "raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar";
+    "raceBar raceBar raceBar raceBar raceBar raceBar raceBar standingsBar standingsBar standingsBar standingsBar standingsBar";
 }
 
 .hero {
@@ -64,6 +64,10 @@
   grid-area: raceBar;
 }
 
+.standingsBar {
+  grid-area: standingsBar;
+}
+
 .hero,
 .car,
 .logo,
@@ -74,15 +78,30 @@
 .telemetry,
 .garage,
 .quote,
-.raceBar {
+.raceBar,
+.standingsBar {
   min-width: 0;
   min-height: 0;
 }
 
-.raceBar {
-  border-radius: var(--radius-lg);
-  border: 1px dashed rgba(255, 255, 255, 0.08);
-  background: rgba(255, 255, 255, 0.025);
+@media (max-width: 1440px) {
+  .bento {
+    grid-template-rows:
+      minmax(200px, 0.6fr)
+      minmax(150px, 0.3fr)
+      minmax(270px, 1fr)
+      minmax(220px, 0.8fr)
+      64px
+      64px;
+
+    grid-template-areas:
+      "hero hero hero hero hero hero logo logo logo nav nav nav"
+      "hero hero hero hero hero hero driverOne driverOne driverOne driverTwo driverTwo driverTwo"
+      "car  car  car  car  car  car  driverOne driverOne driverOne driverTwo driverTwo driverTwo"
+      "stats stats stats telemetry telemetry telemetry garage garage garage quote quote quote"
+      "raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar"
+      "standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar";
+  }
 }
 
 @media (max-width: 1200px) {
@@ -96,7 +115,8 @@
       "driverOne driverOne driverOne driverTwo driverTwo driverTwo"
       "stats stats stats telemetry telemetry telemetry"
       "garage garage garage quote quote quote"
-      "raceBar raceBar raceBar raceBar raceBar raceBar";
+      "raceBar raceBar raceBar raceBar raceBar raceBar"
+      "standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar";
   }
 }
 
@@ -116,7 +136,8 @@
       "telemetry"
       "garage"
       "quote"
-      "raceBar";
+      "raceBar"
+      "standingsBar";
   }
   .driverOne,
   .driverTwo {
