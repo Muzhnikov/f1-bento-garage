@@ -1,7 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 
+const DEFAULT_OBSERVER_OPTIONS: IntersectionObserverInit = {
+  threshold: 0.25,
+};
+
 const useElementOnScreen = (
-  options: IntersectionObserverInit = { threshold: 0.25 },
+  options: IntersectionObserverInit = DEFAULT_OBSERVER_OPTIONS,
 ): [React.RefObject<HTMLDivElement | null>, boolean] => {
   const containerRef = useRef<HTMLDivElement>(null);
   const [isVisible, setIsVisible] = useState(false);

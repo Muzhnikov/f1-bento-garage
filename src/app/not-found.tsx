@@ -45,9 +45,8 @@ export default function NotFoundPage() {
             src='/images/404/max-pointing.png'
             alt=''
             fill
-            sizes='(max-width: 480px) 64vw, (max-width: 768px) 58vw, 26vw'
+            sizes='(max-width: 768px) min(52vw, 230px, 30dvh), min(26vw, 450px, 56dvh)'
             className={styles.pointingImage}
-            priority
           />
         </div>
 
@@ -56,9 +55,9 @@ export default function NotFoundPage() {
             src='/images/404/max-glasses.png'
             alt=''
             fill
-            sizes='(max-width: 480px) 64vw, (max-width: 768px) 58vw, 38vw'
+            sizes='(max-width: 768px) min(52vw, 230px, 30dvh), min(38vw, 620px, 64dvh)'
             className={styles.glassesImage}
-            priority
+            preload
           />
         </div>
       </section>

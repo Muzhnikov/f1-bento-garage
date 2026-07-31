@@ -15,5 +15,5 @@
 
 .logo {
   object-fit: contain;
-  padding: 36px;
+  padding: clamp(24px, 2.2cqi, 36px);
 }

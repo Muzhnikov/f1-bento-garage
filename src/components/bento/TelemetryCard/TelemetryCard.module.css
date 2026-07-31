@@ -1,19 +1,19 @@
 .grid {
   display: grid;
-  gap: 16px;
+  gap: 14px;
 }
 
 .item {
   --bar-color: var(--team-primary);
   display: grid;
-  grid-template-columns: 90px minmax(90px, 1fr) 40px;
+  grid-template-columns: 76px minmax(64px, 1fr) 36px;
   align-items: center;
-  gap: 14px;
+  gap: 10px;
 }
 
 .label {
   color: var(--color-secondary);
-  font-size: 12px;
+  font-size: 10px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
   font-weight: 800;

@@ -13,9 +13,8 @@ export default function LogoCard({ fullLogo }: LogoCardProps) {
         src={fullLogo}
         alt='team-logo'
         fill
-        sizes='(max-width: 768px) 90vw, 25vw'
+        sizes='(max-width: 768px) calc(100vw - 20px), (max-width: 1292px) 45vw, 25vw'
         className={styles.logo}
-        priority
       />
     </Card>
   );

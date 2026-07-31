@@ -1,4 +1,5 @@
 .card {
+  --card-padding: 16px;
   container-type: inline-size;
   background: radial-gradient(
     circle at top right,
@@ -11,8 +12,8 @@
 
 .live {
   position: absolute;
-  top: 24px;
-  right: 20px;
+  top: 20px;
+  right: 16px;
   display: inline-flex;
   align-items: center;
   gap: 6px;
@@ -47,10 +48,10 @@
 
 .item {
   display: grid;
-  grid-template-columns: 42px minmax(0, 1fr);
+  grid-template-columns: 36px minmax(0, 1fr);
   align-items: center;
-  gap: 12px;
-  padding: 12px;
+  gap: 8px;
+  padding: 8px;
   border-radius: 10px;
   border: 1px solid
     color-mix(in srgb, var(--garage-accent) 20%, rgba(255, 255, 255, 0.08));
@@ -65,8 +66,8 @@
 }
 
 .iconWrap {
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -139,7 +140,7 @@
   background: color-mix(in srgb, var(--team-primary) 75%, transparent);
 }
 
-@container (max-width: 340px) {
+@container (max-width: 240px) {
   .grid {
     grid-template-columns: 1fr;
   }

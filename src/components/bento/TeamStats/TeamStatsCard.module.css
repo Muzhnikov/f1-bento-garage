@@ -16,8 +16,8 @@
 
 .grid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 12px;
+  grid-template-columns: repeat(4, minmax(58px, 1fr));
+  gap: 6px;
   overflow-x: auto;
   padding: 4px 0;
   scrollbar-width: thin;
@@ -40,7 +40,7 @@
 .item {
   border: 1px solid color-mix(in srgb, var(--stat-color) 50%, transparent);
   border-radius: 12px;
-  padding: 16px 12px;
+  padding: 12px 6px;
   background: linear-gradient(
     180deg,
     color-mix(in srgb, var(--stat-color) 25%, transparent),
@@ -52,7 +52,7 @@
   grid-auto-rows: 36px auto;
   justify-items: center;
   transition: all 0.2s ease;
-  min-width: 80px;
+  min-width: 58px;
 }
 
 .item:hover {
@@ -73,7 +73,7 @@
 
 .value {
   font-family: var(--font-exo), sans-serif;
-  font-size: clamp(16px, 1.5vw, 28px);
+  font-size: clamp(16px, 1.35cqi, 26px);
   font-weight: 800;
   letter-spacing: -0.04em;
 }
@@ -83,7 +83,7 @@
   text-transform: uppercase;
   text-align: center;
   margin-top: 6px;
-  font-size: 12px;
+  font-size: 10px;
   font-weight: 900;
 }
 .unit {

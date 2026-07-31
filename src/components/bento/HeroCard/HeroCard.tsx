@@ -1,6 +1,6 @@
 import { MoveUpRight } from 'lucide-react';
+import Image from 'next/image';
 import Link from 'next/link';
-import type { CSSProperties } from 'react';
 import { Card } from '@/components/ui/Card/Card';
 import type { Team } from '@/types/team';
 
@@ -12,15 +12,15 @@ interface HeroCardProps {
 
 export function HeroCard({ team }: HeroCardProps) {
   return (
-    <Card
-      className={styles.hero}
-      style={
-        {
-          '--hero-pattern': `url(${team.heroPattern})`,
-        } as CSSProperties
-      }
-    >
-      <div className={styles.pattern} />
+    <Card className={styles.hero}>
+      <Image
+        src={team.heroPattern}
+        alt=''
+        fill
+        sizes='(max-width: 768px) calc(100vw - 20px), (max-width: 1292px) calc(100vw - 136px), 50vw'
+        className={styles.pattern}
+        preload
+      />
 
       <div className={styles.content}>
         <p className={styles.eyebrow}>

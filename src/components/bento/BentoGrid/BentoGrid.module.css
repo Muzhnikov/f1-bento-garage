@@ -5,19 +5,14 @@
   gap: 12px;
 
   grid-template-columns: repeat(12, 1fr);
-  grid-template-rows:
-    minmax(240px, 1fr)
-    minmax(150px, 0.3fr)
-    minmax(300px, 1.2fr)
-    minmax(240px, 0.9fr)
-    64px;
+  grid-template-rows: 210px 128px 240px 224px 56px;
 
   grid-template-areas:
     "hero hero hero hero hero hero logo logo logo nav nav nav"
     "hero hero hero hero hero hero driverOne driverOne driverOne driverTwo driverTwo driverTwo"
     "car  car  car  car  car  car  driverOne driverOne driverOne driverTwo driverTwo driverTwo"
     "stats stats stats telemetry telemetry telemetry garage garage garage quote quote quote"
-    "raceBar raceBar raceBar raceBar raceBar raceBar raceBar standingsBar standingsBar standingsBar standingsBar standingsBar";
+    "raceBar raceBar raceBar raceBar raceBar raceBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar";
 }
 
 .hero {
@@ -84,27 +79,7 @@
   min-height: 0;
 }
 
-@media (max-width: 1440px) {
-  .bento {
-    grid-template-rows:
-      minmax(200px, 0.6fr)
-      minmax(150px, 0.3fr)
-      minmax(270px, 1fr)
-      minmax(220px, 0.8fr)
-      64px
-      64px;
-
-    grid-template-areas:
-      "hero hero hero hero hero hero logo logo logo nav nav nav"
-      "hero hero hero hero hero hero driverOne driverOne driverOne driverTwo driverTwo driverTwo"
-      "car  car  car  car  car  car  driverOne driverOne driverOne driverTwo driverTwo driverTwo"
-      "stats stats stats telemetry telemetry telemetry garage garage garage quote quote quote"
-      "raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar raceBar"
-      "standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar";
-  }
-}
-
-@media (max-width: 1200px) {
+@container (max-width: 1200px) {
   .bento {
     grid-template-columns: repeat(6, minmax(0, 1fr));
     grid-template-rows: auto;
@@ -118,9 +93,36 @@
       "raceBar raceBar raceBar raceBar raceBar raceBar"
       "standingsBar standingsBar standingsBar standingsBar standingsBar standingsBar";
   }
+
+  .hero {
+    min-height: 400px;
+  }
+
+  .car {
+    min-height: 300px;
+  }
+
+  .logo,
+  .nav,
+  .stats,
+  .telemetry,
+  .garage,
+  .quote {
+    min-height: 220px;
+  }
+
+  .driverOne,
+  .driverTwo {
+    min-height: 430px;
+  }
+
+  .raceBar,
+  .standingsBar {
+    min-height: 64px;
+  }
 }
 
-@media (max-width: 768px) {
+@container (max-width: 720px) {
   .bento {
     padding: 10px;
     gap: 10px;
@@ -142,5 +144,17 @@
   .driverOne,
   .driverTwo {
     min-height: 400px;
+  }
+
+  .hero {
+    min-height: 420px;
+  }
+
+  .car {
+    min-height: 480px;
+  }
+
+  .nav {
+    min-height: 100px;
   }
 }

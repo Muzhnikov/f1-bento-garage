@@ -34,8 +34,8 @@ export function CarCard({ car }: CarCardProps) {
           src={car.image}
           alt={car.name}
           fill
+          sizes='(max-width: 768px) calc(100vw - 20px), (max-width: 1292px) 70vw, 40vw'
           className={styles.carImage}
-          priority
         />
       </div>
 

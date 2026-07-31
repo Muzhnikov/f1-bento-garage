@@ -8,6 +8,7 @@
   --color-secondary: #9ca3af;
   --color-muted: rgba(247, 247, 247, 0.64);
   --color-card: #0b1322;
+  --color-border: rgba(140, 170, 220, 0.22);
 }
 
 * {

@@ -1,12 +1,6 @@
 import { parseApiResponse } from '@/services/api/apiResponse';
 import type { Team, TeamNavigationItem, TeamSlug } from '@/types/team';
 
-interface ApiResponse<T> {
-  success: boolean;
-  data?: T;
-  error?: string;
-}
-
 export async function getTeamBySlug(slug: TeamSlug): Promise<Team | null> {
   const response = await fetch(
     `${process.env.NEXT_PUBLIC_APP_URL}/api/teams/${slug}`,
