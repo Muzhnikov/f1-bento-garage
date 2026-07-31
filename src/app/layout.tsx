@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Exo_2, Inter } from 'next/font/google';
+import AppShell from '@/components/layout/AppShell/AppShell';
 import './globals.css';
 
 const inter = Inter({
@@ -24,7 +25,9 @@ export default function RootLayout({
 }>) {
   return (
     <html lang='en' className={`${inter.variable} ${exo2.variable}`}>
-      <body>{children}</body>
+      <body>
+        <AppShell>{children}</AppShell>
+      </body>
     </html>
   );
 }

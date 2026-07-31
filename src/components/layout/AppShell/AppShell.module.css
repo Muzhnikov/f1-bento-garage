@@ -1,0 +1,153 @@
+.shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 112px 1fr;
+  background: var(--color-bg);
+}
+
+.sidebar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  height: 100vh;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  background: rgba(5, 9, 16, 0.92);
+  border-right: 1px solid rgba(140, 170, 220, 0.22);
+}
+
+.logoPanel {
+  height: 96px;
+  display: grid;
+  place-items: center;
+}
+
+.logo {
+  width: 78px;
+  height: auto;
+}
+
+.nav {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.navItem,
+.navItemActive {
+  min-height: 44px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 0 10px;
+  border-left: 3px solid transparent;
+  color: var(--color-secondary);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  transition: all 200ms ease;
+}
+
+.navItem:hover,
+.navItemActive {
+  color: var(--color-text);
+  border-left-color: #e10600;
+  background: linear-gradient(
+    90deg,
+    rgba(225, 6, 0, 0.42),
+    rgba(225, 6, 0, 0.08)
+  );
+}
+
+.socials {
+  margin-top: auto;
+  padding: 14px 4px 2px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border-top: 1px solid rgba(140, 170, 220, 0.22);
+}
+
+.socialLink {
+  width: 36px;
+  height: 36px;
+  display: grid;
+  place-items: center;
+  border: 1px solid rgba(140, 170, 220, 0.22);
+  border-radius: 10px;
+  color: var(--color-secondary);
+  background: rgba(255, 255, 255, 0.03);
+  transition: all 200ms ease;
+}
+
+.socialLink svg {
+  width: 18px;
+  height: 18px;
+}
+
+.socialLink:hover {
+  color: var(--color-text);
+  border-color: rgba(225, 6, 0, 0.65);
+  background: rgba(225, 6, 0, 0.14);
+  transform: translateY(-2px);
+}
+
+.content {
+  container-type: inline-size;
+}
+
+.mobileToggle {
+  display: none;
+}
+
+.backdrop {
+  display: none;
+}
+
+@media (max-width: 1024px) {
+  .shell {
+    display: block;
+  }
+
+  .mobileToggle {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 50;
+    width: 42px;
+    height: 42px;
+    display: grid;
+    place-items: center;
+    border: 1px solid rgba(140, 170, 220, 0.22);
+    border-radius: 12px;
+    color: var(--color-text);
+    background: rgba(9, 13, 20, 0.9);
+    box-shadow: 0 14px 34px rgba(0, 0, 0, 0.36);
+  }
+
+  .sidebar {
+    position: fixed;
+    inset: 0 auto 0 0;
+    z-index: 45;
+    width: min(260px, calc(100vw - 48px));
+    transform: translateX(-100%);
+    transition: transform 220ms ease;
+  }
+
+  .sidebarOpen {
+    transform: translateX(0);
+  }
+
+  .backdrop {
+    position: fixed;
+    inset: 0;
+    z-index: 40;
+    display: block;
+    border: 0;
+    background: rgba(0, 0, 0, 0.6);
+  }
+}
