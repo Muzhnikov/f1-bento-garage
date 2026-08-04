@@ -17,6 +17,10 @@ export default function AppShell({ children }: AppShellProps) {
   const pathname = usePathname();
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
 
+  if (pathname === '/') {
+    return children;
+  }
+
   return (
     <div className={styles.shell}>
       <button
@@ -36,6 +40,9 @@ export default function AppShell({ children }: AppShellProps) {
       >
         <div className={styles.logoPanel}>
           <F1Logo className={styles.logo} />
+          <Link href='/' className={styles.brandText} aria-label='Bento home'>
+            BENTO
+          </Link>
         </div>
 
         <nav className={styles.nav}>

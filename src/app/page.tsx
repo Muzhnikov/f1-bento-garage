@@ -1,5 +1,5 @@
-import { redirect } from 'next/navigation';
+import FormulaHero from '@/components/hero/FormulaHero/FormulaHero';
 
 export default function HomePage() {
-  redirect('/teams/redbull');
+  return <FormulaHero />;
 }

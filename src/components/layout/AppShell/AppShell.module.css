@@ -20,13 +20,24 @@
 
 .logoPanel {
   height: 96px;
-  display: grid;
-  place-items: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
 }
 
 .logo {
   width: 78px;
   height: auto;
+}
+
+.brandText {
+  font-family: var(--font-exo), sans-serif;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: 0.015em;
+  line-height: 1;
 }
 
 .nav {
