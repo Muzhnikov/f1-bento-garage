@@ -1,76 +1,145 @@
 'use client';
 
 import { animate, svg } from 'animejs';
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 
 import styles from './TrackAnimation.module.css';
 
 interface TrackAnimationProps {
-  path: string;
+  source: string;
   title?: string;
-  viewBox?: string;
   className?: string;
+  duration?: number;
+  loop?: boolean;
+  withCar?: boolean;
+  animated?: boolean;
+}
+
+interface TrackAnimationOptions {
   duration?: number;
   loop?: boolean;
   withCar?: boolean;
 }
 
+const trackPathCache = new Map<string, Promise<string>>();
+
+export function loadTrackPath(source: string) {
+  const cachedPath = trackPathCache.get(source);
+  if (cachedPath) return cachedPath;
+
+  const pathRequest = fetch(source)
+    .then((response) => {
+      if (!response.ok) throw new Error(`Unable to load track: ${source}`);
+      return response.text();
+    })
+    .then((markup) => {
+      const svgDocument = new DOMParser().parseFromString(
+        markup,
+        'image/svg+xml',
+      );
+      const path = svgDocument.querySelector('path')?.getAttribute('d');
+      if (!path) throw new Error(`Track does not contain a path: ${source}`);
+      return path;
+    })
+    .catch((error: unknown) => {
+      trackPathCache.delete(source);
+      throw error;
+    });
+
+  trackPathCache.set(source, pathRequest);
+  return pathRequest;
+}
+
+export function startTrackAnimation(
+  root: ParentNode,
+  { duration = 5000, loop = false, withCar = true }: TrackAnimationOptions = {},
+) {
+  const track = root.querySelector<SVGPathElement>('[data-track-line]');
+  const car = root.querySelector<HTMLElement>('[data-track-car]');
+
+  if (!track?.getAttribute('d')) return () => undefined;
+
+  const carAnimation =
+    withCar && car
+      ? animate(car, {
+          ease: 'linear',
+          duration,
+          loop,
+          ...svg.createMotionPath(track),
+        })
+      : null;
+
+  const drawAnimation = animate(svg.createDrawable(track), {
+    draw: '0 1',
+    ease: 'linear',
+    duration,
+    loop,
+  });
+
+  return () => {
+    carAnimation?.revert();
+    drawAnimation.revert();
+  };
+}
+
 export default function TrackAnimation({
-  path,
+  source,
   title = 'Race track',
-  viewBox = '0 0 500 500',
   className = '',
   duration = 5000,
   loop = false,
   withCar = true,
+  animated = true,
 }: TrackAnimationProps) {
-  const trackRef = useRef<SVGPathElement | null>(null);
-  const carRef = useRef<HTMLDivElement | null>(null);
+  const wrapperRef = useRef<HTMLDivElement | null>(null);
+  const [renderedPath, setRenderedPath] = useState('');
 
   useEffect(() => {
-    if (!trackRef.current) {
-      return;
-    }
+    let active = true;
+    setRenderedPath('');
 
-    const carAnimation =
-      withCar && carRef.current
-        ? animate(carRef.current, {
-            ease: 'linear',
-            duration,
-            loop: loop,
-            ...svg.createMotionPath(trackRef.current),
-          })
-        : null;
-
-    const drawAnimation = animate(svg.createDrawable(trackRef.current), {
-      draw: '0 1',
-      ease: 'linear',
-      duration,
-      loop: loop,
-    });
+    loadTrackPath(source)
+      .then((path) => {
+        if (active) setRenderedPath(path);
+      })
+      .catch((error: unknown) => {
+        if (active) console.warn(error);
+      });
 
     return () => {
-      carAnimation?.pause();
-      drawAnimation.pause();
+      active = false;
     };
-  }, [duration, loop, withCar]);
+  }, [source]);
+
+  useEffect(() => {
+    if (!animated || !wrapperRef.current || !renderedPath) return;
+    return startTrackAnimation(wrapperRef.current, { duration, loop, withCar });
+  }, [animated, duration, loop, renderedPath, withCar]);
 
   return (
-    <div className={`${styles.wrapper} ${className}`}>
+    <div
+      ref={wrapperRef}
+      className={`${styles.wrapper} ${className}`}
+      data-track-source={source}
+    >
       <svg
         className={styles.svg}
-        viewBox={viewBox}
+        viewBox='0 0 500 500'
         fill='none'
         xmlns='http://www.w3.org/2000/svg'
       >
         <title>{title}</title>
 
-        <path className={styles.trackShadow} d={path} />
+        <path
+          className={styles.trackShadow}
+          d={renderedPath}
+          data-track-shadow
+        />
 
-        <path ref={trackRef} className={styles.track} d={path} />
+        <path className={styles.track} d={renderedPath} data-track-line />
       </svg>
 
-      {withCar && <div ref={carRef} className={styles.car} />}
+      {withCar && <div className={styles.car} data-track-car />}
     </div>
   );
 }

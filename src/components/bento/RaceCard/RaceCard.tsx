@@ -30,7 +30,7 @@ export default function RaceCard({ race }: RaceCardProps) {
           {isVisible && (
             <TrackAnimation
               withCar={false}
-              path={race.path}
+              source={race.trackImage}
               title={race.title}
               duration={10000}
               className={styles.trackAnimation}

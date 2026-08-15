@@ -72,7 +72,6 @@ export interface NextRace {
   date: string;
   daysLeft: number;
   trackImage: string;
-  path: string;
 }
 
 export interface ChampionshipDriver {
