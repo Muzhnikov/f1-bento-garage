@@ -33,8 +33,7 @@
   font-family: var(--font-exo), sans-serif;
   font-size: clamp(48px, 7vw, 94px);
   font-weight: 800;
-  letter-spacing: -0.055em;
-  line-height: 0.88;
+  line-height: 0.8;
   text-transform: uppercase;
 }
 
@@ -110,7 +109,6 @@
 }
 
 .dialog [data-race-card] {
-  position: relative;
   width: min(1040px, calc(100vw - 32px));
   height: min(680px, calc(100dvh - 32px));
   min-height: 0;
@@ -118,10 +116,8 @@
   display: block;
   overflow-x: hidden;
   overflow-y: auto;
-  border: 1px solid var(--color-border);
   border-radius: 18px;
   visibility: hidden;
-  cursor: default;
   box-shadow: 0 30px 120px rgba(0, 0, 0, 0.8);
 }
 
@@ -133,7 +129,6 @@
   z-index: 0;
   width: 100%;
   height: 390px;
-  display: block;
   background-image:
     linear-gradient(90deg, rgba(8, 14, 25, 0.7) 0%, transparent 52%),
     linear-gradient(0deg, #080e19 0%, transparent 58%), var(--race-hero);
@@ -159,12 +154,11 @@
   visibility: visible;
 }
 
-.dialog [data-race-card] > button:first-child {
+.dialog [data-race-trigger] {
   display: none;
 }
 
-.dialog [data-race-card] > span:first-of-type {
-  position: relative;
+.dialog [data-race-topline] {
   z-index: 4;
   padding-right: 58px;
 }
@@ -185,25 +179,23 @@
   transform: none;
 }
 
-.dialog [data-race-card] > span:nth-of-type(2) {
-  position: absolute;
+.dialog [data-race-track] {
   top: 12px;
   right: 22px;
   z-index: 1;
   width: 52%;
   height: 330px;
-  transform: rotate(-7deg);
   opacity: 0.88;
 }
 
-.dialog [data-race-card] > span:nth-of-type(3) {
+.dialog [data-race-content] {
   width: min(58%, 560px);
   min-height: 210px;
   margin-top: 112px;
   justify-content: flex-end;
 }
 
-.dialog [data-race-card] h2 {
+.dialog [data-race-title] {
   font-size: clamp(42px, 7vw, 76px);
 }
 
@@ -219,10 +211,6 @@
     grid-template-columns: 1fr;
     gap: 30px;
   }
-}
-
-.dialog:global(.is-animated) [data-race-card] h2 {
-  will-change: font-size, transform;
 }
 
 @media (max-width: 1100px) {
@@ -267,7 +255,7 @@
     height: 430px;
   }
 
-  .dialog [data-race-card] > span:nth-of-type(2) {
+  .dialog [data-race-track] {
     top: 34px;
     right: -22px;
     width: 92%;
@@ -275,13 +263,13 @@
     opacity: 0.62;
   }
 
-  .dialog [data-race-card] > span:nth-of-type(3) {
+  .dialog [data-race-content] {
     width: 100%;
     min-height: 250px;
     margin-top: 118px;
   }
 
-  .dialog [data-race-card] h2 {
-    font-size: clamp(38px, 13vw, 58px);
+  .dialog [data-race-title] {
+    font-size: clamp(34px, 11vw, 52px);
   }
 }

@@ -30,20 +30,33 @@ export default function RaceCard({ race, onOpen }: RaceCardProps) {
       <button
         type='button'
         className={styles.trigger}
+        data-race-trigger
         onClick={(event) =>
           onOpen(event.currentTarget.closest('[data-race-card]') as HTMLElement)
         }
         aria-label={`Open details for ${race.name}`}
       />
 
-      <span className={styles.topline}>
-        <span className={styles.round}>
+      <div className={styles.topline} data-race-topline>
+        <span
+          className={styles.round}
+          data-race-round
+          data-layout-key={`${layoutPrefix}-round`}
+          data-layout-id={`${layoutPrefix}-round`}
+        >
           Round {String(race.round).padStart(2, '0')}
         </span>
-        <span className={styles.date}>{race.date}</span>
-      </span>
+        <span
+          className={styles.date}
+          data-race-date
+          data-layout-key={`${layoutPrefix}-date`}
+          data-layout-id={`${layoutPrefix}-date`}
+        >
+          {race.date}
+        </span>
+      </div>
 
-      <span
+      <div
         className={styles.track}
         data-race-track
         data-layout-key={`${layoutPrefix}-track`}
@@ -55,31 +68,47 @@ export default function RaceCard({ race, onOpen }: RaceCardProps) {
           title={`${race.circuit} outline`}
           animated={false}
         />
-      </span>
+      </div>
 
-      <span className={styles.content}>
-        <span className={styles.titleRow}>
+      <div className={styles.content} data-race-content>
+        <div className={styles.titleRow}>
           <Image
             src={race.assets.flag}
             alt={`Flag of ${race.country}`}
             width={24}
             height={24}
             unoptimized
+            data-race-flag
+            data-layout-key={`${layoutPrefix}-flag`}
+            data-layout-id={`${layoutPrefix}-flag`}
           />
           <h2
             className={styles.name}
+            data-race-title
             data-layout-key={`${layoutPrefix}-title`}
             data-layout-id={`${layoutPrefix}-title`}
           >
             {race.shortName}
           </h2>
           <ArrowUpRight className={styles.arrow} size={20} data-card-arrow />
+        </div>
+        <span
+          className={styles.circuit}
+          data-race-circuit
+          data-layout-key={`${layoutPrefix}-circuit`}
+          data-layout-id={`${layoutPrefix}-circuit`}
+        >
+          {race.circuit}
         </span>
-        <span className={styles.circuit}>{race.circuit}</span>
-        <span className={styles.location}>
+        <span
+          className={styles.location}
+          data-race-location
+          data-layout-key={`${layoutPrefix}-location`}
+          data-layout-id={`${layoutPrefix}-location`}
+        >
           {race.location}, {race.country}
         </span>
-      </span>
+      </div>
 
       <div className={styles.modalDetails} data-modal-reveal>
         <button

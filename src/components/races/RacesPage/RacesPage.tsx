@@ -26,6 +26,7 @@ function createWarmClones(dialog: HTMLDialogElement) {
   cards.forEach((card) => {
     if (dialog.contains(card)) return;
     const clone = card.cloneNode(true) as HTMLElement;
+    clone.querySelector('[data-modal-reveal]')?.remove();
     clone.inert = true;
     clone.setAttribute('aria-hidden', 'true');
     clones.push(clone);
@@ -63,7 +64,18 @@ export default function RacesPage({ races }: RacesPageProps) {
     primeDialog(dialog, warmClonesRef.current);
 
     const layout = createLayout(dialog, {
-      children: ['[data-race-card]', '[data-race-track]', 'h2', 'h3', 'p'],
+      children: [
+        '[data-race-card]',
+        '[data-race-track]',
+        '[data-race-flag]',
+        '[data-race-circuit]',
+        '[data-race-location]',
+        '[data-race-round]',
+        '[data-race-date]',
+        'h2',
+        'h3',
+        'p',
+      ],
       properties: ['--overlay-alpha'],
     });
     layoutRef.current = layout;
@@ -120,20 +132,22 @@ export default function RacesPage({ races }: RacesPageProps) {
       return;
     }
 
-    openingRef.current = true;
     let trackPath = '';
-    const trackSource = source.querySelector<HTMLElement>('[data-track-source]')
-      ?.dataset.trackSource;
+    openingRef.current = true;
+    try {
+      const trackSource = source.querySelector<HTMLElement>(
+        '[data-track-source]',
+      )?.dataset.trackSource;
 
-    if (trackSource) {
-      try {
+      if (trackSource) {
         trackPath = await loadTrackPath(trackSource);
-      } catch (error: unknown) {
-        console.warn(error);
       }
+    } catch (error: unknown) {
+      console.warn(error);
+    } finally {
+      openingRef.current = false;
     }
 
-    openingRef.current = false;
     if (!source.isConnected || dialog.open || layoutRef.current !== layout) {
       return;
     }
@@ -151,6 +165,10 @@ export default function RacesPage({ races }: RacesPageProps) {
     dialog.replaceChildren(clone);
     dialog.dataset.transitioning = 'true';
     dialog.removeAttribute('data-closing');
+    const raceTitle =
+      source.querySelector<HTMLElement>('[data-race-title]')?.textContent;
+    if (raceTitle)
+      dialog.setAttribute('aria-label', `${raceTitle} race details`);
     sourceRef.current = source;
 
     layout.update(
@@ -170,7 +188,6 @@ export default function RacesPage({ races }: RacesPageProps) {
           }
           stopTrackRef.current = startTrackAnimation(clone, {
             duration: TRACK_ANIMATION_DURATION,
-            withCar: true,
           });
           dialog.removeAttribute('data-transitioning');
         },
