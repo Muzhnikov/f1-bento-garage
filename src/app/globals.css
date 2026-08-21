@@ -1,3 +1,8 @@
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+@import "tw-animate-css";
+
 :root {
   --radius-xl: 24px;
   --radius-lg: 16px;
@@ -43,4 +48,37 @@ a {
 
 img {
   max-width: 100%;
+}
+
+@theme inline {
+  --color-mapcn-background: #080c13;
+  --color-mapcn-foreground: #f7f7f7;
+  --color-mapcn-popover: #111827;
+  --color-mapcn-popover-foreground: #f7f7f7;
+  --color-mapcn-muted: #1f2937;
+  --color-mapcn-muted-foreground: #9ca3af;
+  --color-mapcn-accent: #263244;
+  --color-mapcn-border: rgba(140, 170, 220, 0.22);
+  --color-mapcn-ring: #e10600;
+}
+
+@layer base {
+  .maplibregl-popup-content {
+    @apply bg-transparent! shadow-none! p-0! rounded-none!;
+  }
+  .maplibregl-popup-tip {
+    @apply hidden!;
+  }
+  .maplibregl-ctrl-attrib {
+    @apply bg-mapcn-background! text-mapcn-muted-foreground! border-mapcn-border! rounded-md! border! shadow-sm!;
+  }
+  .maplibregl-ctrl-attrib a {
+    @apply text-mapcn-muted-foreground!;
+  }
+  .maplibregl-ctrl-attrib a:hover {
+    @apply text-mapcn-foreground!;
+  }
+  .maplibregl-ctrl-attrib-button {
+    @apply bg-transparent! invert;
+  }
 }

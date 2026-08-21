@@ -20,6 +20,12 @@
       "jsxQuoteStyle": "single"
     }
   },
+  "css": {
+    "parser": {
+      "cssModules": true,
+      "tailwindDirectives": true
+    }
+  },
   "linter": {
     "enabled": true,
     "rules": {
@@ -36,5 +42,13 @@
         "organizeImports": "on"
       }
     }
-  }
+  },
+  "overrides": [
+    {
+      "includes": ["src/components/ui/map.tsx"],
+      "linter": {
+        "enabled": false
+      }
+    }
+  ]
 }
