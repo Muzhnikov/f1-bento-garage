@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { F1Logo } from '@/components/ui/F1Logo/F1Logo';
+import ScrollToTop from '@/components/ui/ScrollToTop/ScrollToTop';
 import styles from './AppShell.module.css';
 import { sidebarNavItems } from './sidebar.config';
 
@@ -120,6 +121,7 @@ export default function AppShell({ children }: AppShellProps) {
       )}
 
       <div className={styles.content}>{children}</div>
+      <ScrollToTop mobilePaths={['*']} desktopPaths={['/races']} />
     </div>
   );
 }
