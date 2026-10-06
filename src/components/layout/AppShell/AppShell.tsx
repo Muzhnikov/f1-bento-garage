@@ -48,12 +48,16 @@ export default function AppShell({ children }: AppShellProps) {
 
         <nav className={styles.nav}>
           {sidebarNavItems.map(({ href, icon: Icon, label }) => {
-            const isActive = pathname === href;
+            const sectionRoot = `/${href.split('/')[1]}`;
+            const isActive =
+              pathname === sectionRoot ||
+              pathname.startsWith(`${sectionRoot}/`);
 
             return (
               <Link
                 key={label}
                 href={href}
+                aria-current={isActive ? 'page' : undefined}
                 className={isActive ? styles.navItemActive : styles.navItem}
                 onClick={() => setIsSidebarOpen(false)}
               >

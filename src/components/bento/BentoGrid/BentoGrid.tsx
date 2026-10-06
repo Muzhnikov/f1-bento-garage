@@ -35,6 +35,7 @@ export default function BentoGrid({
   return (
     <main
       className={styles.bento}
+      data-scroll-accent={team.slug}
       style={
         {
           '--team-primary': team.theme.primary,

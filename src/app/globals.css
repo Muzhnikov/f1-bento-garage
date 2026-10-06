@@ -9,6 +9,19 @@
   --color-muted: rgba(247, 247, 247, 0.64);
   --color-card: #0b1322;
   --color-border: rgba(140, 170, 220, 0.22);
+  --scrollbar-accent: #546176;
+}
+
+html:has([data-scroll-accent="redbull"]) {
+  --scrollbar-accent: #3671c6;
+}
+
+html:has([data-scroll-accent="ferrari"]) {
+  --scrollbar-accent: #ed1131;
+}
+
+html:has([data-scroll-accent="mclaren"]) {
+  --scrollbar-accent: #ff8000;
 }
 
 * {
@@ -19,6 +32,26 @@
 
 html {
   min-height: 100%;
+  scrollbar-color: var(--scrollbar-accent) transparent;
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--scrollbar-accent);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--scrollbar-accent) 82%, white);
 }
 
 body {
