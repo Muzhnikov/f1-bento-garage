@@ -1,0 +1,85 @@
+.button {
+  position: fixed;
+  right: max(18px, env(safe-area-inset-right));
+  bottom: max(18px, env(safe-area-inset-bottom));
+  z-index: 30;
+  width: 50px;
+  height: 50px;
+  cursor: pointer;
+  display: none;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  color: var(--color-text);
+  background: rgba(9, 13, 20, 0.92);
+  box-shadow: 0 14px 34px rgba(0, 0, 0, 0.42);
+  -webkit-tap-highlight-color: transparent;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(10px);
+  transition: all 180ms ease;
+}
+
+.button[data-visible="true"] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+.progress {
+  position: absolute;
+  transform: rotate(-90deg);
+}
+
+.progressTrack,
+.progressValue {
+  fill: none;
+  stroke-width: 2;
+}
+
+.progressTrack {
+  stroke: rgba(247, 247, 247, 0.2);
+}
+
+.progressValue {
+  stroke: #e10600;
+  stroke-linecap: round;
+}
+
+.icon {
+  position: relative;
+  z-index: 1;
+}
+
+.button:active {
+  background: rgba(225, 6, 0, 0.86);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: rgba(225, 6, 0, 0.86);
+  }
+}
+
+.button:focus-visible {
+  outline: 2px solid var(--color-text);
+  outline-offset: 3px;
+}
+
+@media (max-width: 1024px) {
+  .button {
+    display: grid;
+  }
+}
+
+@media (min-width: 1025px) {
+  .desktopEnabled {
+    display: grid;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .button {
+    transition: none;
+  }
+}

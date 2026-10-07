@@ -95,16 +95,13 @@ export default function RaceGlobe({ races }: RaceGlobeProps) {
   };
 
   return (
-    <section
-      className={`${styles.section} dark`}
-      aria-labelledby='race-globe-title'
-    >
+    <section className={styles.section} aria-labelledby='race-globe-title'>
       <div className={styles.heading}>
         <div>
           <span className={styles.kicker}>
             <Route aria-hidden='true' /> 2026 world tour
           </span>
-          <h2 id='race-globe-title'>Around the world in 24 races</h2>
+          <h1 id='race-globe-title'>Around the world in 24 races</h1>
         </div>
         <p>
           Follow the championship route, rotate the globe and select a Grand
@@ -113,99 +110,104 @@ export default function RaceGlobe({ races }: RaceGlobeProps) {
       </div>
 
       <div className={styles.globeCard}>
-        <MapcnMap
-          ref={mapRef}
-          theme='dark'
-          center={[18, 18]}
-          zoom={1.18}
-          minZoom={0.8}
-          maxZoom={5}
-          projection={{ type: 'globe' }}
-          dragRotate
-          touchPitch={false}
-          cooperativeGestures={false}
-        >
-          <MapArc
-            data={seasonArcs}
-            curvature={0.18}
-            samples={80}
-            paint={{
-              'line-color': '#4f86ff',
-              'line-width': 1.35,
-              'line-opacity': 0.72,
-              'line-dasharray': [2, 2],
-            }}
-            interactive={false}
-          />
+        <div className={styles.mapViewport}>
+          <MapcnMap
+            ref={mapRef}
+            theme='dark'
+            center={[18, 18]}
+            zoom={1.18}
+            minZoom={0.8}
+            maxZoom={5}
+            projection={{ type: 'globe' }}
+            dragRotate
+            touchPitch={false}
+            cooperativeGestures={false}
+          >
+            <MapArc
+              data={seasonArcs}
+              curvature={0.18}
+              samples={80}
+              paint={{
+                'line-color': '#4f86ff',
+                'line-width': 1.35,
+                'line-opacity': 0.72,
+                'line-dasharray': [2, 2],
+              }}
+              interactive={false}
+            />
 
-          {mappedRaces.map((race) => {
-            const [longitude, latitude] = CIRCUIT_COORDINATES[race.id];
-            const isActive = race.id === activeRace.id;
+            {mappedRaces.map((race, index) => {
+              const [longitude, latitude] = CIRCUIT_COORDINATES[race.id];
+              const isActive = race.id === activeRace.id;
 
-            return (
-              <MapMarker
-                key={race.id}
-                longitude={longitude}
-                latitude={latitude}
-                onClick={() => selectRace(race.round - 1)}
-              >
-                <MarkerContent className={styles.markerRoot}>
-                  <span
-                    className={isActive ? styles.markerActive : styles.marker}
-                    aria-hidden='true'
-                  />
-                  {isActive && (
-                    <MarkerLabel position='top' className={styles.markerLabel}>
-                      {race.shortName}
-                    </MarkerLabel>
+              return (
+                <MapMarker
+                  key={race.id}
+                  longitude={longitude}
+                  latitude={latitude}
+                  onClick={() => selectRace(index)}
+                >
+                  <MarkerContent className={styles.markerRoot}>
+                    <span
+                      className={isActive ? styles.markerActive : styles.marker}
+                      aria-hidden='true'
+                    />
+                    {isActive && (
+                      <MarkerLabel
+                        position='top'
+                        className={styles.markerLabel}
+                      >
+                        {race.shortName}
+                      </MarkerLabel>
+                    )}
+                  </MarkerContent>
+                  {!isActive && (
+                    <MarkerTooltip className={styles.tooltip}>
+                      <strong>{race.shortName}</strong>
+                      <span>{race.circuit}</span>
+                    </MarkerTooltip>
                   )}
-                </MarkerContent>
-                {!isActive && (
-                  <MarkerTooltip className={styles.tooltip}>
-                    <strong>{race.shortName}</strong>
-                    <span>{race.circuit}</span>
-                  </MarkerTooltip>
-                )}
-              </MapMarker>
-            );
-          })}
+                </MapMarker>
+              );
+            })}
 
-          {showPopup && (
-            <MapPopup
-              longitude={activeCoordinates[0]}
-              latitude={activeCoordinates[1]}
-              offset={22}
-              closeButton
-              closeOnClick={false}
-              onClose={() => setShowPopup(false)}
-              className={styles.popup}
-            >
-              <div className={styles.popupTopline}>
-                <span>Round {padRound(activeRace.round)}</span>
-                <span>{activeRace.date}</span>
-              </div>
-              <strong>{activeRace.shortName}</strong>
-              <p>{activeRace.circuit}</p>
-              <div className={styles.popupStats}>
-                <span>{activeRace.location}</span>
-                <span>{activeRace.laps} laps</span>
-              </div>
-            </MapPopup>
-          )}
+            {showPopup && (
+              <MapPopup
+                longitude={activeCoordinates[0]}
+                latitude={activeCoordinates[1]}
+                offset={22}
+                closeButton
+                closeOnClick={false}
+                onClose={() => setShowPopup(false)}
+                className={styles.popup}
+              >
+                <div className={styles.popupTopline}>
+                  <span>Round {padRound(activeRace.round)}</span>
+                  <span>{activeRace.date}</span>
+                </div>
+                <strong>{activeRace.shortName}</strong>
+                <p>{activeRace.circuit}</p>
+                <div className={styles.popupStats}>
+                  <span>{activeRace.location}</span>
+                  <span>{activeRace.laps} laps</span>
+                </div>
+              </MapPopup>
+            )}
 
-          <MapControls
-            position='bottom-right'
-            showCompass
-            showZoom
-            showFullscreen
-          />
-        </MapcnMap>
+            <MapControls
+              position='bottom-right'
+              showCompass
+              showZoom
+              showFullscreen
+            />
+          </MapcnMap>
 
-        <div className={styles.mapTopline}>
-          <span>
-            <Flag aria-hidden='true' /> {mappedRaces.length} Grand Prix
-          </span>
-          <span>Drag to rotate · Scroll to zoom</span>
+          <div className={styles.mapTopline}>
+            <span>
+              <Flag aria-hidden='true' /> {mappedRaces.length} Grand Prix
+            </span>
+            <span>Drag to rotate · Scroll to zoom</span>
+          </div>
         </div>
 
         <div className={styles.raceSwitcher}>

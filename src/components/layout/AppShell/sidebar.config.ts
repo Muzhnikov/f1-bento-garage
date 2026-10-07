@@ -1,9 +1,15 @@
-import { CalendarDays, Globe2, House, Users } from 'lucide-react';
+import {
+  CalendarDays,
+  CircleUserRound,
+  Globe2,
+  House,
+  Users,
+} from 'lucide-react';
 
 export const sidebarNavItems = [
   {
     label: 'Home',
-    href: '/home',
+    href: '/',
     icon: House,
   },
   {
@@ -12,13 +18,18 @@ export const sidebarNavItems = [
     icon: Users,
   },
   {
+    label: 'Drivers',
+    href: '/drivers',
+    icon: CircleUserRound,
+  },
+  {
     label: 'Races',
     href: '/races',
     icon: CalendarDays,
   },
   {
     label: 'Globe',
-    href: '/races/globe',
+    href: '/globe',
     icon: Globe2,
   },
 ] as const;

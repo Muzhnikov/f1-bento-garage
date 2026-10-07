@@ -158,3 +158,9 @@
     min-height: 100px;
   }
 }
+
+@media (max-width: 1024px) {
+  .bento {
+    padding-top: 72px;
+  }
+}

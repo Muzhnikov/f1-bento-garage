@@ -11,7 +11,7 @@ export const teamsMock: Team[] = [
     logo: '/images/teams/redbull-bulls-logo.png',
     fullLogo: '/images/teams/redbull-logo.png',
     teamLink: 'https://www.redbullracing.com/',
-    heroPattern: '/images/patterns/redbull-pattern.png',
+    heroPattern: '/images/patterns/redbull-pattern.webp',
     theme: {
       primary: '#3671c6',
       secondary: '#E10600',
@@ -86,7 +86,7 @@ export const teamsMock: Team[] = [
     logo: '/images/teams/ferrari-horse-logo.png',
     fullLogo: '/images/teams/ferrari-logo.png',
     teamLink: 'https://www.ferrari.com/en-EN/formula1',
-    heroPattern: '/images/patterns/ferrari-pattern.png',
+    heroPattern: '/images/patterns/ferrari-pattern.webp',
     theme: {
       primary: '#ED1131',
       secondary: '#8F0E18',
@@ -166,7 +166,7 @@ export const teamsMock: Team[] = [
     logo: '/images/teams/mclaren-logo.png',
     fullLogo: '/images/teams/mclaren-logo.png',
     teamLink: 'https://www.mclaren.com/racing/formula-1/',
-    heroPattern: '/images/patterns/mclaren-pattern.png',
+    heroPattern: '/images/patterns/mclaren-pattern.webp',
     theme: {
       primary: '#FF8000',
       secondary: '#47C7FC',

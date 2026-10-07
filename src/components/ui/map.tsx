@@ -20,7 +20,11 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 
-import { cn } from '@/lib/utils';
+import uiStyles from './MapPrimitives.module.css';
+
+function classNames(...classes: Array<string | undefined>) {
+  return classes.filter(Boolean).join(' ');
+}
 
 if (typeof window !== 'undefined' && !MapLibreGL.getWorkerUrl()) {
   MapLibreGL.setWorkerUrl(
@@ -215,11 +219,11 @@ type MapProps = {
 
 function DefaultLoader() {
   return (
-    <div className='pointer-events-none absolute inset-0 z-10 flex items-center justify-center bg-mapcn-background/20'>
-      <div className='flex gap-1'>
-        <span className='bg-mapcn-muted-foreground/60 size-1.5 animate-pulse rounded-full' />
-        <span className='bg-mapcn-muted-foreground/60 size-1.5 animate-pulse rounded-full [animation-delay:150ms]' />
-        <span className='bg-mapcn-muted-foreground/60 size-1.5 animate-pulse rounded-full [animation-delay:300ms]' />
+    <div className={uiStyles.loader}>
+      <div className={uiStyles.loaderDots}>
+        <span className={uiStyles.loaderDot} />
+        <span className={uiStyles.loaderDot} />
+        <span className={uiStyles.loaderDot} />
       </div>
     </div>
   );
@@ -407,7 +411,7 @@ const Map = forwardRef<MapRef, MapProps>(function Map(
     <MapContext.Provider value={contextValue}>
       <div
         ref={containerRef}
-        className={cn('relative h-full w-full', className)}
+        className={classNames(uiStyles.mapRoot, className)}
       >
         {(!isLoaded || loading) && <DefaultLoader />}
         {/* SSR-safe: children render only when map is loaded on client */}
@@ -599,7 +603,7 @@ function MarkerContent({ children, className }: MarkerContentProps) {
   const { marker } = useMarkerContext();
 
   return createPortal(
-    <div className={cn('relative cursor-pointer', className)}>
+    <div className={classNames(uiStyles.markerContent, className)}>
       {children || <DefaultMarkerIcon />}
     </div>,
     marker.getElement(),
@@ -607,9 +611,7 @@ function MarkerContent({ children, className }: MarkerContentProps) {
 }
 
 function DefaultMarkerIcon() {
-  return (
-    <div className='relative h-4 w-4 rounded-full border-2 border-white bg-blue-500 shadow-lg' />
-  );
+  return <div className={uiStyles.defaultMarker} />;
 }
 
 function PopupCloseButton({ onClick }: { onClick: () => void }) {
@@ -618,9 +620,9 @@ function PopupCloseButton({ onClick }: { onClick: () => void }) {
       type='button'
       onClick={onClick}
       aria-label='Close popup'
-      className='focus-visible:ring-mapcn-ring hover:bg-mapcn-muted text-mapcn-foreground absolute top-1 right-1 z-10 inline-flex size-5 cursor-pointer appearance-none items-center justify-center rounded-sm border-0 bg-transparent p-0 transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-inset'
+      className={uiStyles.popupClose}
     >
-      <X className='size-3.5' />
+      <X className={uiStyles.closeIcon} />
     </button>
   );
 }
@@ -680,13 +682,7 @@ function MarkerPopup({
   const handleClose = () => popup.remove();
 
   return createPortal(
-    <div
-      className={cn(
-        'bg-mapcn-popover text-mapcn-popover-foreground relative max-w-62 rounded-md border p-3 shadow-md',
-        'animate-in fade-in-0 zoom-in-95 duration-200 ease-out',
-        className,
-      )}
-    >
+    <div className={classNames(uiStyles.popupSurface, className)}>
       {closeButton && <PopupCloseButton onClick={handleClose} />}
       {children}
     </div>,
@@ -752,13 +748,7 @@ function MarkerTooltip({
   }, [tooltip, offset, maxWidth]);
 
   return createPortal(
-    <div
-      className={cn(
-        'bg-mapcn-foreground text-mapcn-background pointer-events-none rounded-md px-2 py-1 text-xs text-balance shadow-md',
-        'animate-in fade-in-0 zoom-in-95 duration-200 ease-out',
-        className,
-      )}
-    >
+    <div className={classNames(uiStyles.tooltipSurface, className)}>
       {children}
     </div>,
     container,
@@ -779,17 +769,16 @@ function MarkerLabel({
   className,
   position = 'top',
 }: MarkerLabelProps) {
-  const positionClasses = {
-    top: 'bottom-full mb-1',
-    bottom: 'top-full mt-1',
+  const labelPositions = {
+    top: uiStyles.labelTop,
+    bottom: uiStyles.labelBottom,
   };
 
   return (
     <div
-      className={cn(
-        'absolute left-1/2 -translate-x-1/2 whitespace-nowrap',
-        'text-mapcn-foreground text-[10px] font-medium',
-        positionClasses[position],
+      className={classNames(
+        uiStyles.markerLabel,
+        labelPositions[position],
         className,
       )}
     >
@@ -815,19 +804,15 @@ type MapControlsProps = {
   onLocate?: (coords: { longitude: number; latitude: number }) => void;
 };
 
-const positionClasses = {
-  'top-left': 'top-2 left-2',
-  'top-right': 'top-2 right-2',
-  'bottom-left': 'bottom-2 left-2',
-  'bottom-right': 'bottom-10 right-2',
+const controlPositions = {
+  'top-left': uiStyles.topLeft,
+  'top-right': uiStyles.topRight,
+  'bottom-left': uiStyles.bottomLeft,
+  'bottom-right': uiStyles.bottomRight,
 };
 
 function ControlGroup({ children }: { children: React.ReactNode }) {
-  return (
-    <div className='border-mapcn-border bg-mapcn-background [&>button:not(:last-child)]:border-mapcn-border flex flex-col overflow-hidden rounded-md border border-solid shadow-sm [&>button:not(:last-child)]:border-b'>
-      {children}
-    </div>
-  );
+  return <div className={uiStyles.controlGroup}>{children}</div>;
 }
 
 function ControlButton({
@@ -846,13 +831,7 @@ function ControlButton({
       onClick={onClick}
       aria-label={label}
       type='button'
-      className={cn(
-        'text-mapcn-foreground flex size-8 cursor-pointer appearance-none items-center justify-center border-0 border-solid bg-transparent p-0 transition-colors',
-        'first:rounded-t-md last:rounded-b-md',
-        'hover:bg-mapcn-accent',
-        'focus-visible:ring-mapcn-ring focus-visible:ring-2 focus-visible:outline-none focus-visible:ring-inset',
-        'disabled:pointer-events-none disabled:opacity-50',
-      )}
+      className={uiStyles.controlButton}
       disabled={disabled}
     >
       {children}
@@ -923,19 +902,19 @@ function MapControls({
 
   return (
     <div
-      className={cn(
-        'absolute z-10 flex flex-col gap-1.5',
-        positionClasses[position],
+      className={classNames(
+        uiStyles.controls,
+        controlPositions[position],
         className,
       )}
     >
       {showZoom && (
         <ControlGroup>
           <ControlButton onClick={handleZoomIn} label='Zoom in'>
-            <Plus className='size-4' />
+            <Plus className={uiStyles.controlIcon} />
           </ControlButton>
           <ControlButton onClick={handleZoomOut} label='Zoom out'>
-            <Minus className='size-4' />
+            <Minus className={uiStyles.controlIcon} />
           </ControlButton>
         </ControlGroup>
       )}
@@ -952,9 +931,11 @@ function MapControls({
             disabled={waitingForLocation}
           >
             {waitingForLocation ? (
-              <Loader2 className='size-4 animate-spin' />
+              <Loader2
+                className={classNames(uiStyles.controlIcon, uiStyles.spin)}
+              />
             ) : (
-              <Locate className='size-4' />
+              <Locate className={uiStyles.controlIcon} />
             )}
           </ControlButton>
         </ControlGroup>
@@ -962,7 +943,7 @@ function MapControls({
       {showFullscreen && (
         <ControlGroup>
           <ControlButton onClick={handleFullscreen} label='Toggle fullscreen'>
-            <Maximize className='size-4' />
+            <Maximize className={uiStyles.controlIcon} />
           </ControlButton>
         </ControlGroup>
       )}
@@ -1000,20 +981,14 @@ function CompassButton({ onClick }: { onClick: () => void }) {
       <svg
         ref={compassRef}
         viewBox='0 0 24 24'
-        className='size-5'
+        className={uiStyles.compass}
         style={{ transformStyle: 'preserve-3d' }}
       >
         <title>Compass</title>
-        <path d='M12 2L16 12H12V2Z' className='fill-red-500' />
-        <path d='M12 2L8 12H12V2Z' className='fill-red-300' />
-        <path
-          d='M12 22L16 12H12V22Z'
-          className='fill-mapcn-muted-foreground/60'
-        />
-        <path
-          d='M12 22L8 12H12V22Z'
-          className='fill-mapcn-muted-foreground/30'
-        />
+        <path d='M12 2L16 12H12V2Z' className={uiStyles.compassNorth} />
+        <path d='M12 2L8 12H12V2Z' className={uiStyles.compassNorthLight} />
+        <path d='M12 22L16 12H12V22Z' className={uiStyles.compassSouth} />
+        <path d='M12 22L8 12H12V22Z' className={uiStyles.compassSouthMuted} />
       </svg>
     </ControlButton>
   );
@@ -1098,13 +1073,7 @@ function MapPopup({
   };
 
   return createPortal(
-    <div
-      className={cn(
-        'bg-mapcn-popover text-mapcn-popover-foreground relative max-w-62 rounded-md border p-3 shadow-md',
-        'animate-in fade-in-0 zoom-in-95 duration-200 ease-out',
-        className,
-      )}
-    >
+    <div className={classNames(uiStyles.popupSurface, className)}>
       {closeButton && <PopupCloseButton onClick={handleClose} />}
       {children}
     </div>,

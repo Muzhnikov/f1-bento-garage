@@ -6,6 +6,7 @@ import { usePathname } from 'next/navigation';
 import type { ReactNode } from 'react';
 import { useState } from 'react';
 import { F1Logo } from '@/components/ui/F1Logo/F1Logo';
+import ScrollToTop from '@/components/ui/ScrollToTop/ScrollToTop';
 import styles from './AppShell.module.css';
 import { sidebarNavItems } from './sidebar.config';
 
@@ -47,12 +48,16 @@ export default function AppShell({ children }: AppShellProps) {
 
         <nav className={styles.nav}>
           {sidebarNavItems.map(({ href, icon: Icon, label }) => {
-            const isActive = pathname === href;
+            const sectionRoot = `/${href.split('/')[1]}`;
+            const isActive =
+              pathname === sectionRoot ||
+              pathname.startsWith(`${sectionRoot}/`);
 
             return (
               <Link
                 key={label}
                 href={href}
+                aria-current={isActive ? 'page' : undefined}
                 className={isActive ? styles.navItemActive : styles.navItem}
                 onClick={() => setIsSidebarOpen(false)}
               >
@@ -120,6 +125,7 @@ export default function AppShell({ children }: AppShellProps) {
       )}
 
       <div className={styles.content}>{children}</div>
+      <ScrollToTop mobilePaths={['*']} desktopPaths={['/races']} />
     </div>
   );
 }

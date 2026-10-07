@@ -1,10 +1,4 @@
-@layer theme, base, components, utilities;
-@import "tailwindcss/theme.css" layer(theme);
-@import "tailwindcss/utilities.css" layer(utilities);
-@import "tw-animate-css";
-
 :root {
-  --radius-xl: 24px;
   --radius-lg: 16px;
   --gap: 8px;
 
@@ -14,6 +8,19 @@
   --color-muted: rgba(247, 247, 247, 0.64);
   --color-card: #0b1322;
   --color-border: rgba(140, 170, 220, 0.22);
+  --scrollbar-accent: #546176;
+}
+
+html:has([data-scroll-accent="redbull"]) {
+  --scrollbar-accent: #3671c6;
+}
+
+html:has([data-scroll-accent="ferrari"]) {
+  --scrollbar-accent: #ed1131;
+}
+
+html:has([data-scroll-accent="mclaren"]) {
+  --scrollbar-accent: #ff8000;
 }
 
 * {
@@ -24,6 +31,26 @@
 
 html {
   min-height: 100%;
+  scrollbar-color: var(--scrollbar-accent) transparent;
+  scrollbar-width: thin;
+}
+
+html::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+html::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+html::-webkit-scrollbar-thumb {
+  border-radius: 999px;
+  background: var(--scrollbar-accent);
+}
+
+html::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--scrollbar-accent) 82%, white);
 }
 
 body {
@@ -48,37 +75,4 @@ a {
 
 img {
   max-width: 100%;
-}
-
-@theme inline {
-  --color-mapcn-background: #080c13;
-  --color-mapcn-foreground: #f7f7f7;
-  --color-mapcn-popover: #111827;
-  --color-mapcn-popover-foreground: #f7f7f7;
-  --color-mapcn-muted: #1f2937;
-  --color-mapcn-muted-foreground: #9ca3af;
-  --color-mapcn-accent: #263244;
-  --color-mapcn-border: rgba(140, 170, 220, 0.22);
-  --color-mapcn-ring: #e10600;
-}
-
-@layer base {
-  .maplibregl-popup-content {
-    @apply bg-transparent! shadow-none! p-0! rounded-none!;
-  }
-  .maplibregl-popup-tip {
-    @apply hidden!;
-  }
-  .maplibregl-ctrl-attrib {
-    @apply bg-mapcn-background! text-mapcn-muted-foreground! border-mapcn-border! rounded-md! border! shadow-sm!;
-  }
-  .maplibregl-ctrl-attrib a {
-    @apply text-mapcn-muted-foreground!;
-  }
-  .maplibregl-ctrl-attrib a:hover {
-    @apply text-mapcn-foreground!;
-  }
-  .maplibregl-ctrl-attrib-button {
-    @apply bg-transparent! invert;
-  }
 }

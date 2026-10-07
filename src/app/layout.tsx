@@ -14,8 +14,33 @@ const exo2 = Exo_2({
 });
 
 export const metadata: Metadata = {
-  title: 'F1 bento garage',
-  description: 'Formula 1 teams bento garage',
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_APP_URL || 'http://localhost:3000',
+  ),
+  title: {
+    default: 'F1 Bento Garage',
+    template: '%s | F1 Bento Garage',
+  },
+  description:
+    'Explore Formula 1 teams, drivers, circuits and performance through an interactive racing experience.',
+  applicationName: 'F1 Bento Garage',
+  openGraph: {
+    title: 'F1 Bento Garage',
+    description:
+      'Explore Formula 1 teams, drivers, circuits and performance through an interactive racing experience.',
+    siteName: 'F1 Bento Garage',
+    url: '/',
+    type: 'website',
+    locale: 'en_US',
+    images: ['/images/hero/car-track.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'F1 Bento Garage',
+    description:
+      'Explore Formula 1 teams, drivers, circuits and performance through an interactive racing experience.',
+    images: ['/images/hero/car-track.webp'],
+  },
 };
 
 export default function RootLayout({
