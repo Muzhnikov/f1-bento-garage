@@ -55,7 +55,7 @@ export default function DriversPage() {
               sizes='(max-width: 680px) 95vw, (max-width: 1100px) 45vw, 30vw'
             />
             <div>
-              <span className={styles.eyebrow}>{driver.team.name}</span>
+              <span className={styles.cardEyebrow}>{driver.team.name}</span>
               <h2>
                 <span>{driver.name}</span>
                 {driver.surname}
