@@ -14,11 +14,35 @@ export async function generateMetadata({
 }): Promise<Metadata> {
   const { slug } = await params;
   const driver = driversMock.find((item) => item.id === slug);
+
+  if (!driver) {
+    return {
+      title: 'Driver not found',
+      description: 'The requested Formula 1 driver profile was not found.',
+    };
+  }
+
+  const name = `${driver.name} ${driver.surname}`;
+
   return {
-    title: driver
-      ? `${driver.name} ${driver.surname} | F1 Bento Garage`
-      : 'Driver not found',
-    description: driver?.description,
+    title: name,
+    description: driver.description,
+    alternates: {
+      canonical: `/drivers/${driver.id}`,
+    },
+    openGraph: {
+      title: `${name} | F1 Bento Garage`,
+      description: driver.description,
+      url: `/drivers/${driver.id}`,
+      type: 'profile',
+      images: [driver.career.at(-1)?.image ?? driver.image],
+    },
+    twitter: {
+      card: 'summary_large_image',
+      title: `${name} | F1 Bento Garage`,
+      description: driver.description,
+      images: [driver.career.at(-1)?.image ?? driver.image],
+    },
   };
 }
 

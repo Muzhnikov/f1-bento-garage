@@ -7,9 +7,26 @@ import { driversMock } from '@/data/drivers.mock';
 import styles from './page.module.css';
 
 export const metadata: Metadata = {
-  title: 'Drivers | F1 Bento Garage',
+  title: 'Drivers',
   description:
     'Meet the drivers. Explore their careers, achievements and race results.',
+  alternates: {
+    canonical: '/drivers',
+  },
+  openGraph: {
+    title: 'Drivers | F1 Bento Garage',
+    description:
+      'Meet the drivers. Explore their careers, achievements and race results.',
+    url: '/drivers',
+    images: ['/images/hero/car-track.webp'],
+  },
+  twitter: {
+    card: 'summary_large_image',
+    title: 'Drivers | F1 Bento Garage',
+    description:
+      'Meet the drivers. Explore their careers, achievements and race results.',
+    images: ['/images/hero/car-track.webp'],
+  },
 };
 
 export default function DriversPage() {
