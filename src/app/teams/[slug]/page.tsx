@@ -1,10 +1,22 @@
 import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
+import { cache } from 'react';
 import BentoGrid from '@/components/bento/BentoGrid/BentoGrid';
-import { getDriverChampionship } from '@/services/drivers.service';
-import { getNextRace } from '@/services/races.service';
-import { getTeamBySlug, getTeamsNavigation } from '@/services/teams.service';
+import { driversChampionshipMock } from '@/data/drivers-championship.mock';
+import { nextRaceMock } from '@/data/next-race.mock';
+import { teamsMock } from '@/data/teams.mock';
 import type { TeamSlug } from '@/types/team';
+
+const teamsNavigation = teamsMock.map(({ shortName, slug, logo }) => ({
+  shortName,
+  slug,
+  logo,
+}));
+
+const loadTeam = cache(async (slug: TeamSlug) => {
+  await new Promise((resolve) => setTimeout(resolve, 700));
+  return teamsMock.find((team) => team.slug === slug);
+});
 
 export async function generateMetadata({
   params,
@@ -12,7 +24,7 @@ export async function generateMetadata({
   params: Promise<{ slug: TeamSlug }>;
 }): Promise<Metadata> {
   const { slug } = await params;
-  const team = await getTeamBySlug(slug);
+  const team = await loadTeam(slug);
 
   if (!team) {
     return {
@@ -48,12 +60,7 @@ export default async function TeamsPage({
   params: Promise<{ slug: TeamSlug }>;
 }) {
   const { slug } = await params;
-  const [team, teamsNavigation, race, championship] = await Promise.all([
-    getTeamBySlug(slug),
-    getTeamsNavigation(),
-    getNextRace(),
-    getDriverChampionship(),
-  ]);
+  const team = await loadTeam(slug);
 
   if (!team) {
     notFound();
@@ -63,8 +70,8 @@ export default async function TeamsPage({
     <BentoGrid
       team={team}
       teamsNavigation={teamsNavigation}
-      race={race}
-      championship={championship}
+      race={nextRaceMock}
+      championship={driversChampionshipMock}
     />
   );
 }

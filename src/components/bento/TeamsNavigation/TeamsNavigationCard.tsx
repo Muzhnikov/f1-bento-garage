@@ -25,6 +25,7 @@ export default function TeamsNavigationCard({
             <Link
               key={item.slug}
               href={`/teams/${item.slug}`}
+              prefetch={false}
               className={isActive ? styles.itemActive : styles.item}
             >
               <span className={styles.label}>{item.shortName}</span>
