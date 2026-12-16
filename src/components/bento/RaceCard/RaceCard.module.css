@@ -68,8 +68,7 @@
 }
 
 .track {
-  height: 60px;
-  transform: rotate(25deg);
+  height: 48px;
   flex-shrink: 0;
 }
 

@@ -1,4 +1,4 @@
-import type { DriverProfile } from '@/types/driver';
+import type { DriverProfile, DriverResult } from '@/types/driver';
 import { teamsMock } from './teams.mock';
 
 type ProfileDetails = Pick<
@@ -14,7 +14,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2015 · Australia',
     biography:
       'From a teenage debut to championship-winning campaigns, Max built his racing identity around decisive overtakes, exceptional car control and relentless consistency.',
-    achievements: { titles: 4, wins: 71, podiums: 133, poles: 48 },
+    achievements: { titles: 4, wins: 76, podiums: 141, poles: 51 },
     career: [
       {
         period: '2015–2016',
@@ -57,7 +57,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2025 · Australia',
     biography:
       'A determined graduate of the junior categories, Isack combines sharp reactions with an attacking approach. His career is a story of rapid development and taking the next opportunity.',
-    achievements: { titles: 0, wins: 0, podiums: 2, poles: 0 },
+    achievements: { titles: 0, wins: 0, podiums: 4, poles: 1 },
     career: [
       {
         period: '2023–2024',
@@ -99,7 +99,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2007 · Australia',
     biography:
       'A career defined by speed, reinvention and championship success. From an extraordinary rookie season to a new chapter in red, Lewis brings experience and race craft to every weekend.',
-    achievements: { titles: 7, wins: 106, podiums: 207, poles: 104 },
+    achievements: { titles: 7, wins: 106, podiums: 209, poles: 105 },
     career: [
       {
         period: '2007–2012',
@@ -142,7 +142,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2018 · Australia',
     biography:
       'Raised in Monaco, Charles turned a childhood ambition into a Ferrari seat. His precision over a single lap and commitment through fast corners shape his unmistakable driving style.',
-    achievements: { titles: 0, wins: 9, podiums: 54, poles: 27 },
+    achievements: { titles: 0, wins: 9, podiums: 56, poles: 27 },
     career: [
       {
         period: '2017',
@@ -185,7 +185,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2019 · Australia',
     biography:
       'Lando grew with McLaren from a promising rookie into a race winner. Creative race craft and an increasingly complete approach make him a central part of the papaya story.',
-    achievements: { titles: 1, wins: 13, podiums: 49, poles: 19 },
+    achievements: { titles: 1, wins: 14, podiums: 51, poles: 20 },
     career: [
       {
         period: '2018',
@@ -227,7 +227,7 @@ const details: Record<string, ProfileDetails> = {
     debut: '2023 · Bahrain',
     biography:
       'Calm under pressure and precise in execution, Oscar arrived with an exceptional junior record. His measured approach quickly translated into podiums and race wins with McLaren.',
-    achievements: { titles: 0, wins: 9, podiums: 28, poles: 6 },
+    achievements: { titles: 0, wins: 9, podiums: 31, poles: 6 },
     career: [
       {
         period: '2020–2021',
@@ -281,75 +281,209 @@ const rounds = [
   'NED',
   'ITA',
   'MAD',
+  'AZE',
+  'BHR',
+  'SGP',
+  'USA',
+  'MEX',
+  'BRA',
+  'LVG',
+  'QAT',
+  'ABU',
+] as const;
+
+type Weekend = [
+  points: number,
+  finish: DriverResult['finish'],
+  qualifying: DriverResult['qualifying'],
 ];
 
-type SeasonResults = {
-  points: readonly number[];
-  finishes: readonly number[];
-};
-
-// Weekend totals include sprint points. A value of 20 represents a DNF/DNS in
-// the numeric chart used by the profile page.
-const seasonResults: Record<string, SeasonResults> = {
+// Weekend points include sprints. A dash means no classified result.
+const seasonResults: Record<
+  string,
+  Record<(typeof rounds)[number], Weekend>
+> = {
   'max-verstappen': {
-    points: [8, 0, 4, 14, 17, 0, 12, 18, 3, 15, 18, 3, 15, 18],
-    finishes: [6, 20, 8, 5, 3, 20, 4, 2, 20, 3, 2, 20, 3, 2],
+    AUS: [8, 6, '—'],
+    CHN: [0, 'DNF', 8],
+    JPN: [4, 8, 11],
+    MIA: [14, 5, 2],
+    CAN: [17, 3, 6],
+    MON: [0, 'DNF', 2],
+    CAT: [12, 4, 5],
+    AUT: [18, 2, 5],
+    GBR: [3, 'DNF', 7],
+    BEL: [15, 3, 2],
+    HUN: [18, 2, 6],
+    NED: [3, 'DNF', 7],
+    ITA: [15, 3, 6],
+    MAD: [18, 2, 3],
+    AZE: [18, 2, 8],
+    BHR: [25, 1, 1],
+    SGP: [33, 1, 1],
+    USA: [15, 3, 2],
+    MEX: [25, 1, 4],
+    BRA: [18, 2, 16],
+    LVG: [25, 1, 2],
+    QAT: [12, 4, 6],
+    ABU: [25, 1, 4],
   },
   'isack-hadjar': {
-    points: [0, 4, 0, 0, 10, 15, 8, 8, 10, 8, 8, 0, 0, 0],
-    finishes: [20, 8, 12, 20, 5, 3, 6, 6, 5, 6, 6, 20, 20, 20],
+    AUS: [0, 'DNF', 3],
+    CHN: [4, 8, 9],
+    JPN: [0, 12, 8],
+    MIA: [0, 'DNF', 'DQ'],
+    CAN: [10, 5, 7],
+    MON: [15, 3, 5],
+    CAT: [8, 6, 6],
+    AUT: [8, 6, 8],
+    GBR: [10, 5, 5],
+    BEL: [8, 6, 10],
+    HUN: [8, 6, 8],
+    NED: [0, '—', '—'],
+    ITA: [0, '—', '—'],
+    MAD: [0, '—', '—'],
+    AZE: [15, 3, 4],
+    BHR: [10, 5, 3],
+    SGP: [1, 10, 'RT'],
+    USA: [8, 6, 3],
+    MEX: [2, 9, 7],
+    BRA: [15, 3, 7],
+    LVG: [0, 15, 5],
+    QAT: [4, 8, 5],
+    ABU: [4, 8, 1],
   },
   'lewis-hamilton': {
-    points: [12, 21, 8, 10, 21, 18, 25, 10, 22, 12, 10, 14, 8, 0],
-    finishes: [4, 3, 6, 6, 2, 2, 1, 5, 3, 4, 5, 4, 6, 20],
+    AUS: [12, 4, 7],
+    CHN: [21, 3, 3],
+    JPN: [8, 6, 6],
+    MIA: [10, 6, 6],
+    CAN: [21, 2, 5],
+    MON: [18, 2, 3],
+    CAT: [25, 1, 2],
+    AUT: [10, 5, 3],
+    GBR: [22, 3, 3],
+    BEL: [12, 4, 6],
+    HUN: [10, 5, 2],
+    NED: [14, 4, 5],
+    ITA: [8, 6, 5],
+    MAD: [0, 'DNF', 4],
+    AZE: [8, 6, 6],
+    BHR: [15, 3, 2],
+    SGP: [15, 6, 3],
+    USA: [12, 4, 5],
+    MEX: [18, 2, 1],
+    BRA: [2, 9, 11],
+    LVG: [6, 7, 12],
+    QAT: [8, 6, 9],
+    ABU: [8, 6, 6],
   },
   'charles-leclerc': {
-    points: [15, 19, 15, 10, 16, 0, 0, 4, 29, 18, 12, 17, 0, 12],
-    finishes: [3, 4, 3, 8, 4, 20, 20, 8, 1, 2, 4, 5, 20, 4],
+    AUS: [15, 3, 4],
+    CHN: [19, 4, 4],
+    JPN: [15, 3, 4],
+    MIA: [10, 8, 3],
+    CAN: [16, 4, 8],
+    MON: [0, 'DNF', 4],
+    CAT: [0, 'DNF', 10],
+    AUT: [4, 8, 2],
+    GBR: [29, 1, 2],
+    BEL: [18, 2, 5],
+    HUN: [12, 4, 3],
+    NED: [17, 5, 6],
+    ITA: [0, 'DNF', 4],
+    MAD: [12, 4, 5],
+    AZE: [12, 4, 2],
+    BHR: [12, 4, 5],
+    SGP: [24, 2, 2],
+    USA: [18, 2, 4],
+    MEX: [12, 4, 3],
+    BRA: [4, 8, 4],
+    LVG: [1, 10, 11],
+    QAT: [6, 7, 7],
+    ABU: [6, 7, 8],
   },
   'lando-norris': {
-    points: [10, 5, 10, 26, 7, 0, 15, 6, 18, 6, 25, 31, 12, 15],
-    finishes: [5, 20, 5, 2, 20, 20, 3, 7, 4, 7, 1, 1, 4, 3],
+    AUS: [10, 5, 6],
+    CHN: [5, 'DNS', 6],
+    JPN: [10, 5, 5],
+    MIA: [26, 2, 4],
+    CAN: [7, 'DNF', 3],
+    MON: [0, 'DNF', 8],
+    CAT: [15, 3, 4],
+    AUT: [6, 7, 6],
+    GBR: [18, 4, 6],
+    BEL: [6, 7, 3],
+    HUN: [25, 1, 1],
+    NED: [31, 1, 1],
+    ITA: [12, 4, 9],
+    MAD: [15, 3, 1],
+    AZE: [0, 'DNF', 5],
+    BHR: [2, 9, 6],
+    SGP: [13, 4, 5],
+    USA: [10, 5, 8],
+    MEX: [10, 5, 6],
+    BRA: [25, 1, 1],
+    LVG: [18, 2, 4],
+    QAT: [10, 5, 3],
+    ABU: [10, 5, 7],
   },
   'oscar-piastri': {
-    points: [0, 3, 18, 22, 5, 12, 10, 12, 2, 10, 0, 12, 10, 4],
-    finishes: [20, 20, 2, 3, 11, 4, 5, 4, 11, 5, 20, 6, 5, 8],
+    AUS: [0, 'DNS', 5],
+    CHN: [3, 'DNS', 5],
+    JPN: [18, 2, 3],
+    MIA: [22, 3, 7],
+    CAN: [5, 11, 4],
+    MON: [12, 4, 7],
+    CAT: [10, 5, 7],
+    AUT: [12, 4, 7],
+    GBR: [2, 11, 8],
+    BEL: [10, 5, 7],
+    HUN: [0, 'DNF', 5],
+    NED: [12, 6, 4],
+    ITA: [10, 5, 3],
+    MAD: [4, 8, 7],
+    AZE: [0, 13, 3],
+    BHR: [8, 6, 7],
+    SGP: [10, 5, 7],
+    USA: [6, 7, 7],
+    MEX: [0, 13, 12],
+    BRA: [8, 6, 12],
+    LVG: [15, 3, 7],
+    QAT: [15, 3, 4],
+    ABU: [18, 2, 5],
   },
 };
 
-export const driversMock: DriverProfile[] = teamsMock.flatMap(
-  (team, teamIndex) =>
-    team.drivers.map((driver, driverIndex) => {
-      const profile = details[driver.id];
-      if (!profile)
-        throw new Error(`Missing driver profile fixture: ${driver.id}`);
-      const season = seasonResults[driver.id];
-      if (!season)
-        throw new Error(`Missing driver season fixture: ${driver.id}`);
-      return {
-        ...driver,
-        ...profile,
-        career: profile.career.map((era, index) => ({
-          ...era,
-          image: `/images/drivers/career/${driver.id}/${String(index + 1).padStart(2, '0')}.webp`,
-        })),
-        moments: profile.moments.map((moment, index) => ({
-          ...moment,
-          image: `/images/drivers/moments/${driver.id}/${String(index + 1).padStart(2, '0')}.webp`,
-        })),
-        team: {
-          slug: team.slug,
-          name: team.shortName,
-          color: team.theme.primary,
-          logo: team.fullLogo,
-          car: team.car.image,
-        },
-        results: rounds.map((round, index) => ({
-          round,
-          finish: season.finishes[index] ?? 20,
-          qualifying: ((index * 3 + teamIndex * 2 + driverIndex * 5) % 14) + 1,
-          points: season.points[index] ?? 0,
-        })),
-      };
-    }),
+export const driversMock: DriverProfile[] = teamsMock.flatMap((team) =>
+  team.drivers.map((driver) => {
+    const profile = details[driver.id];
+    if (!profile)
+      throw new Error(`Missing driver profile fixture: ${driver.id}`);
+    const season = seasonResults[driver.id];
+    if (!season) throw new Error(`Missing driver season fixture: ${driver.id}`);
+    return {
+      ...driver,
+      ...profile,
+      career: profile.career.map((era, index) => ({
+        ...era,
+        image: `/images/drivers/career/${driver.id}/${String(index + 1).padStart(2, '0')}.webp`,
+      })),
+      moments: profile.moments.map((moment, index) => ({
+        ...moment,
+        image: `/images/drivers/moments/${driver.id}/${String(index + 1).padStart(2, '0')}.webp`,
+      })),
+      team: {
+        slug: team.slug,
+        name: team.shortName,
+        color: team.theme.primary,
+        logo: team.fullLogo,
+        car: team.car.image,
+      },
+      results: rounds.map((round) => {
+        const [points, finish, qualifying] = season[round];
+        return { round, points, finish, qualifying };
+      }),
+    };
+  }),
 );

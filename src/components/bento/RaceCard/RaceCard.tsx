@@ -4,11 +4,11 @@ import Image from 'next/image';
 import TrackAnimation from '@/components/tracks/TrackAnimation/TrackAnimation';
 import { Card } from '@/components/ui/Card/Card';
 import useElementOnScreen from '@/hooks/useElementOnScreen';
-import type { NextRace } from '@/types/team';
+import type { Race } from '@/types/race';
 import styles from './RaceCard.module.css';
 
 interface RaceCardProps {
-  race: NextRace;
+  race: Race;
 }
 
 export default function RaceCard({ race }: RaceCardProps) {
@@ -18,11 +18,11 @@ export default function RaceCard({ race }: RaceCardProps) {
     <Card className={styles.card}>
       <div ref={containerRef} className={styles.section}>
         <div className={styles.meta}>
-          <span className={styles.label}>Next race</span>
-          <Image src={race.countryFlag} alt='flag' width={20} height={20} />
+          <span className={styles.label}>Season finale</span>
+          <Image src={race.assets.flag} alt='flag' width={20} height={20} />
 
           <span className={styles.raceName}>
-            <span className={styles.country}>{race.title}</span> Grand Prix
+            <span className={styles.country}>{race.shortName}</span> Grand Prix
           </span>
         </div>
 
@@ -30,8 +30,8 @@ export default function RaceCard({ race }: RaceCardProps) {
           {isVisible && (
             <TrackAnimation
               withCar={false}
-              source={race.trackImage}
-              title={race.title}
+              source={race.assets.track}
+              title={race.shortName}
               duration={10000}
               className={styles.trackAnimation}
             />
@@ -43,7 +43,7 @@ export default function RaceCard({ race }: RaceCardProps) {
 
           <div className={styles.divider} />
 
-          <span className={styles.date}>{race.date}</span>
+          <span className={styles.date}>{race.date} 2026</span>
         </div>
       </div>
     </Card>

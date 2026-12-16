@@ -2,7 +2,7 @@ import type { Race, RaceWinner } from '@/types/race';
 
 const winners = (
   first: [number, string, string],
-  second: [number, string, string],
+  second?: [number, string, string],
   third?: [number, string, string],
 ): RaceWinner[] =>
   [first, second, third]
@@ -35,9 +35,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'A fast, flowing street circuit around Albert Park. Melbourne has opened many modern F1 seasons and mixes permanent sections with public roads.',
     previousWinners: winners(
+      [2026, 'George Russell', 'Mercedes'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Carlos Sainz', 'Ferrari'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -58,9 +58,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'The circuit is shaped around the Chinese character shang. Its tightening first complex and kilometre-long back straight reward precision and straight-line speed.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Oscar Piastri', 'McLaren'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2019, 'Lewis Hamilton', 'Mercedes'],
     ),
   },
   {
@@ -77,13 +77,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 5.807,
     laps: 53,
     firstGrandPrix: 1987,
-    lapRecord: '1:30.983',
+    lapRecord: '1:30.965',
     history:
       'Suzuka is the calendar’s only figure-eight circuit. The Esses, Degners and 130R make it one of the purest tests of car balance and driver commitment.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -150,9 +150,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'A purpose-built temporary course wraps around Hard Rock Stadium. Long straights, a technical middle sector and intense heat define the Miami weekend.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Oscar Piastri', 'McLaren'],
       [2024, 'Lando Norris', 'McLaren'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -167,15 +167,15 @@ const raceSeeds: RaceSeed[] = [
     end: '2026-05-24',
     accent: '#a855f7',
     lengthKm: 4.361,
-    laps: 70,
+    laps: 68,
     firstGrandPrix: 1978,
     lapRecord: '1:13.078',
     history:
       'The semi-permanent circuit on Île Notre-Dame is famous for late braking, rapid chicanes and the Wall of Champions at the final corner.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'George Russell', 'Mercedes'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -196,9 +196,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'Formula 1’s most celebrated street race threads through Monte Carlo. Casino Square, the tunnel and the harbour demand millimetric accuracy.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Charles Leclerc', 'Ferrari'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -215,13 +215,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 4.657,
     laps: 66,
     firstGrandPrix: 1991,
-    lapRecord: '1:16.330',
+    lapRecord: '1:15.743',
     history:
       'Barcelona’s mix of corner speeds has long made it a benchmark for car development. The long final turn puts tyres under sustained load.',
     previousWinners: winners(
+      [2026, 'Lewis Hamilton', 'Ferrari'],
       [2025, 'Oscar Piastri', 'McLaren'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -235,16 +235,16 @@ const raceSeeds: RaceSeed[] = [
     start: '2026-06-26',
     end: '2026-06-28',
     accent: '#84cc16',
-    lengthKm: 4.318,
+    lengthKm: 4.326,
     laps: 71,
     firstGrandPrix: 1970,
-    lapRecord: '1:05.619',
+    lapRecord: '1:07.924',
     history:
       'Short, hilly and set in the Styrian Alps, the Red Bull Ring produces close lap times. Three hard acceleration zones create regular overtaking chances.',
     previousWinners: winners(
+      [2026, 'George Russell', 'Mercedes'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'George Russell', 'Mercedes'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -265,9 +265,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'The site of the first Formula 1 World Championship race. Maggotts, Becketts and Chapel remain a spectacular high-speed sequence.',
     previousWinners: winners(
+      [2026, 'Charles Leclerc', 'Ferrari'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Lewis Hamilton', 'Mercedes'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -284,13 +284,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 7.004,
     laps: 44,
     firstGrandPrix: 1950,
-    lapRecord: '1:46.286',
+    lapRecord: '1:44.701',
     history:
       'Spa is the longest current F1 circuit and follows the Ardennes terrain. Eau Rouge, Raidillon and Pouhon combine elevation, speed and unpredictable weather.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Oscar Piastri', 'McLaren'],
       [2024, 'Lewis Hamilton', 'Mercedes'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -311,9 +311,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'A narrow, twisting circuit outside Budapest. Its relentless corners, limited overtaking and summer heat have earned it the nickname “Monaco without the walls”.',
     previousWinners: winners(
+      [2026, 'Lando Norris', 'McLaren'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Oscar Piastri', 'McLaren'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -334,9 +334,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'Zandvoort winds through North Sea dunes. Banked turns at Hugenholtz and Arie Luyendyk give the compact old-school circuit a distinct rhythm.',
     previousWinners: winners(
+      [2026, 'Lando Norris', 'McLaren'],
       [2025, 'Oscar Piastri', 'McLaren'],
       [2024, 'Lando Norris', 'McLaren'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -353,13 +353,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 5.793,
     laps: 53,
     firstGrandPrix: 1950,
-    lapRecord: '1:21.046',
+    lapRecord: '1:20.901',
     history:
       'Monza is Formula 1’s Temple of Speed. Cars run minimal downforce through the royal park, punctuated by heavy braking for historic chicanes.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'Charles Leclerc', 'Ferrari'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -373,13 +373,13 @@ const raceSeeds: RaceSeed[] = [
     start: '2026-09-11',
     end: '2026-09-13',
     accent: '#f59e0b',
-    lengthKm: 5.474,
+    lengthKm: 5.414,
     laps: 57,
     firstGrandPrix: 2026,
-    lapRecord: 'To be set',
+    lapRecord: '1:35.587',
     history:
-      'Madrid joins the championship in 2026 with a new hybrid street circuit around the IFEMA exhibition area. Its first Grand Prix will establish the venue’s records.',
-    previousWinners: [],
+      'Madrid hosted its first Grand Prix at the new circuit around IFEMA in 2026. Kimi Antonelli won the inaugural race for Mercedes.',
+    previousWinners: winners([2026, 'Kimi Antonelli', 'Mercedes']),
   },
   {
     slug: 'azerbaijan',
@@ -399,9 +399,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'Baku contrasts a flat-out seafront straight with the exceptionally narrow castle section. The layout is famous for slipstreams and late-race surprises.',
     previousWinners: winners(
+      [2026, 'George Russell', 'Mercedes'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'Oscar Piastri', 'McLaren'],
-      [2023, 'Sergio Pérez', 'Red Bull Racing'],
     ),
   },
   {
@@ -415,16 +415,16 @@ const raceSeeds: RaceSeed[] = [
     start: '2026-10-09',
     end: '2026-10-11',
     accent: '#a3e635',
-    lengthKm: 4.94,
+    lengthKm: 4.927,
     laps: 62,
     firstGrandPrix: 2008,
-    lapRecord: '1:35.867',
+    lapRecord: '1:33.808',
     history:
       'F1’s original night race is held in tropical heat beneath the Marina Bay skyline. Frequent corners and little rest make it a severe physical test.',
     previousWinners: winners(
+      [2026, 'Max Verstappen', 'Red Bull Racing'],
       [2025, 'George Russell', 'Mercedes'],
       [2024, 'Lando Norris', 'McLaren'],
-      [2023, 'Carlos Sainz', 'Ferrari'],
     ),
   },
   {
@@ -445,9 +445,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'COTA rises steeply into Turn 1 before borrowing ideas from classic circuits. Fast direction changes and a long back straight encourage varied setups.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'Charles Leclerc', 'Ferrari'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -468,9 +468,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'At more than 2,200 metres above sea level, thin air changes cooling and aerodynamics. The lap finishes through a stadium packed with fans.',
     previousWinners: winners(
+      [2026, 'Max Verstappen', 'Red Bull Racing'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Carlos Sainz', 'Ferrari'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -491,9 +491,9 @@ const raceSeeds: RaceSeed[] = [
     history:
       'Interlagos is a compact anti-clockwise rollercoaster with an exposed hilltop setting. It has staged numerous dramatic title deciders and wet races.',
     previousWinners: winners(
+      [2026, 'Lando Norris', 'McLaren'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -510,13 +510,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 6.201,
     laps: 50,
     firstGrandPrix: 2023,
-    lapRecord: '1:34.876',
+    lapRecord: '1:33.365',
     history:
       'The night circuit sends cars down the Las Vegas Strip at very high speed. Cool desert temperatures and long straights make tyre preparation critical.',
     previousWinners: winners(
+      [2026, 'Max Verstappen', 'Red Bull Racing'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'George Russell', 'Mercedes'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -533,13 +533,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 5.419,
     laps: 57,
     firstGrandPrix: 2021,
-    lapRecord: '1:24.319',
+    lapRecord: '1:22.384',
     history:
       'Originally designed for motorcycles, Lusail is dominated by medium- and high-speed bends. Night running and demanding kerbs produce a relentless lap.',
     previousWinners: winners(
+      [2026, 'Kimi Antonelli', 'Mercedes'],
       [2025, 'Max Verstappen', 'Red Bull Racing'],
       [2024, 'Max Verstappen', 'Red Bull Racing'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
   {
@@ -556,13 +556,13 @@ const raceSeeds: RaceSeed[] = [
     lengthKm: 5.281,
     laps: 58,
     firstGrandPrix: 2009,
-    lapRecord: '1:26.103',
+    lapRecord: '1:25.637',
     history:
       'The season finale begins in daylight and ends under floodlights. Yas Marina combines long straights with a technical final sector around the harbour.',
     previousWinners: winners(
+      [2026, 'Max Verstappen', 'Red Bull Racing'],
       [2025, 'Lando Norris', 'McLaren'],
       [2024, 'Lando Norris', 'McLaren'],
-      [2023, 'Max Verstappen', 'Red Bull Racing'],
     ),
   },
 ];

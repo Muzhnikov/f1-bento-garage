@@ -64,16 +64,6 @@ export interface TeamCar {
   }[];
 }
 
-export interface NextRace {
-  title: string;
-  circuit: string;
-  location: string;
-  countryFlag: string;
-  date: string;
-  daysLeft: number;
-  trackImage: string;
-}
-
 export interface ChampionshipDriver {
   surname: string;
   color: string;

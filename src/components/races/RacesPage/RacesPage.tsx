@@ -199,7 +199,9 @@ export default function RacesPage({ races }: RacesPageProps) {
     <main className={styles.page}>
       <header className={styles.header}>
         <div>
-          <span className={styles.eyebrow}>2026 season · 24 rounds</span>
+          <span className={styles.eyebrow}>
+            2026 season · {races.length} rounds
+          </span>
           <h1>Race calendar</h1>
         </div>
         <p>
@@ -211,7 +213,7 @@ export default function RacesPage({ races }: RacesPageProps) {
       <div className={styles.rule}>
         <span>01</span>
         <span className={styles.ruleLine} aria-hidden='true' />
-        <span>24</span>
+        <span>{races.length}</span>
       </div>
 
       <section className={styles.grid} aria-label='2026 Formula 1 races'>

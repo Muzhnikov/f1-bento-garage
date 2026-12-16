@@ -35,7 +35,7 @@ export const teamsMock: Team[] = [
         id: 'max-verstappen',
         name: 'Max',
         surname: 'Verstappen',
-        number: 1,
+        number: 3,
         image: '/images/drivers/verstappen.png',
         country: 'Netherlands',
         description:
@@ -53,10 +53,10 @@ export const teamsMock: Team[] = [
       },
     ],
     stats: [
-      { label: 'Wins', value: '120+', variant: 'red' },
-      { label: 'Podiums', value: '290+', variant: 'blue' },
-      { label: 'Top Speed', value: '354.6', unit: 'km/h', variant: 'yellow' },
-      { label: 'Fastest Pit Stop', value: '1.82', unit: 'sec', variant: 'red' },
+      { label: 'Position', value: '3rd', variant: 'yellow' },
+      { label: 'Points', value: '485', variant: 'blue' },
+      { label: 'Wins', value: '5', variant: 'red' },
+      { label: 'Podiums', value: '17', variant: 'orange' },
     ],
     telemetry: [
       { label: 'Speed', value: 93 },
@@ -128,15 +128,10 @@ export const teamsMock: Team[] = [
       },
     ],
     stats: [
-      { label: 'Wins', value: '245+', variant: 'red' },
-      { label: 'Podiums', value: '820+', variant: 'yellow' },
-      { label: 'Top Speed', value: '352.8', unit: 'km/h', variant: 'red' },
-      {
-        label: 'Fastest Pit Stop',
-        value: '1.93',
-        unit: 'sec',
-        variant: 'yellow',
-      },
+      { label: 'Position', value: '2nd', variant: 'yellow' },
+      { label: 'Points', value: '545', variant: 'blue' },
+      { label: 'Wins', value: '2', variant: 'red' },
+      { label: 'Podiums', value: '13', variant: 'orange' },
     ],
     telemetry: [
       { label: 'Speed', value: 90 },
@@ -190,7 +185,7 @@ export const teamsMock: Team[] = [
         id: 'lando-norris',
         name: 'Lando',
         surname: 'Norris',
-        number: 4,
+        number: 1,
         image: '/images/drivers/norris.png',
         country: 'United Kingdom',
         description:
@@ -208,15 +203,10 @@ export const teamsMock: Team[] = [
       },
     ],
     stats: [
-      { label: 'Wins', value: '185+', variant: 'orange' },
-      { label: 'Podiums', value: '520+', variant: 'blue' },
-      { label: 'Top Speed', value: '355.1', unit: 'km/h', variant: 'orange' },
-      {
-        label: 'Fastest Pit Stop',
-        value: '1.80',
-        unit: 'sec',
-        variant: 'blue',
-      },
+      { label: 'Position', value: '4th', variant: 'yellow' },
+      { label: 'Points', value: '484', variant: 'blue' },
+      { label: 'Wins', value: '3', variant: 'red' },
+      { label: 'Podiums', value: '12', variant: 'orange' },
     ],
     telemetry: [
       { label: 'Speed', value: 94 },

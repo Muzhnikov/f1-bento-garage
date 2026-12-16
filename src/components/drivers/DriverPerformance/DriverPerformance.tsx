@@ -65,7 +65,7 @@ export default function DriverPerformance({
       </fieldset>
       <p className={styles.caption}>
         {positions
-          ? 'Race position · lower is better'
+          ? 'Position · gaps indicate no ranked result'
           : 'Race weekend points per round'}{' '}
         · 2026 season
       </p>
@@ -113,7 +113,9 @@ export default function DriverPerformance({
             <Line
               key={metric}
               type='linear'
-              dataKey={metric}
+              dataKey={(row: DriverResult) =>
+                typeof row[metric] === 'number' ? row[metric] : null
+              }
               name={metrics[metric]}
               stroke={color}
               strokeWidth={3}
@@ -143,8 +145,14 @@ export default function DriverPerformance({
                 <tr key={result.round}>
                   <th scope='row'>{result.round}</th>
                   <td>{result.points}</td>
-                  <td>P{result.finish}</td>
-                  <td>P{result.qualifying}</td>
+                  <td>
+                    {typeof result.finish === 'number' ? 'P' : ''}
+                    {result.finish}
+                  </td>
+                  <td>
+                    {typeof result.qualifying === 'number' ? 'P' : ''}
+                    {result.qualifying}
+                  </td>
                 </tr>
               ))}
             </tbody>

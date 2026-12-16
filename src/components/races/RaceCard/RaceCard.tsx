@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowUpRight, Timer, Trophy, X } from 'lucide-react';
+import { ArrowUpRight, Trophy, X } from 'lucide-react';
 import Image from 'next/image';
 import TrackAnimation from '@/components/tracks/TrackAnimation/TrackAnimation';
 import type { Race } from '@/types/race';
@@ -147,26 +147,17 @@ export default function RaceCard({ race, onOpen }: RaceCardProps) {
 
         <section className={styles.winners}>
           <span className={styles.sectionLabel}>
-            <Trophy size={14} /> Previous winners
+            <Trophy size={14} /> Recent winners
           </span>
-          {race.previousWinners.length > 0 ? (
-            <ol>
-              {race.previousWinners.map((winner) => (
-                <li key={`${winner.year}-${winner.driver}`}>
-                  <span className={styles.year}>{winner.year}</span>
-                  <span className={styles.driver}>{winner.driver}</span>
-                  <span className={styles.team}>{winner.team}</span>
-                </li>
-              ))}
-            </ol>
-          ) : (
-            <div className={styles.debut}>
-              <Timer size={22} />
-              <p>
-                The first winner will be written into the record books in 2026.
-              </p>
-            </div>
-          )}
+          <ol>
+            {race.previousWinners.map((winner) => (
+              <li key={`${winner.year}-${winner.driver}`}>
+                <span className={styles.year}>{winner.year}</span>
+                <span className={styles.driver}>{winner.driver}</span>
+                <span className={styles.team}>{winner.team}</span>
+              </li>
+            ))}
+          </ol>
         </section>
       </div>
     </article>

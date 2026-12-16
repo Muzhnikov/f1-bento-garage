@@ -3,8 +3,8 @@ import type { Driver, TeamSlug } from './team';
 export interface DriverResult {
   round: string;
   points: number;
-  finish: number;
-  qualifying: number;
+  finish: number | 'DNF' | 'DNS' | '—';
+  qualifying: number | 'DQ' | 'RT' | '—';
 }
 
 export interface DriverProfile extends Driver {

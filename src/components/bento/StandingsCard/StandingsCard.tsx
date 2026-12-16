@@ -13,7 +13,7 @@ interface StandingsCardProps {
 export default function StandingsCard({ championship }: StandingsCardProps) {
   return (
     <Card className={styles.card}>
-      <span className={styles.title}>Formula 1 Standings</span>
+      <span className={styles.title}>2026 final standings</span>
       <div className={styles.marquee}>
         <Marquee
           autoFill

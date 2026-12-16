@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation';
 import { cache } from 'react';
 import BentoGrid from '@/components/bento/BentoGrid/BentoGrid';
 import { driversChampionshipMock } from '@/data/drivers-championship.mock';
-import { nextRaceMock } from '@/data/next-race.mock';
+import { racesMock } from '@/data/races.mock';
 import { teamsMock } from '@/data/teams.mock';
 import type { TeamSlug } from '@/types/team';
 
@@ -70,7 +70,7 @@ export default async function TeamsPage({
     <BentoGrid
       team={team}
       teamsNavigation={teamsNavigation}
-      race={nextRaceMock}
+      race={racesMock[racesMock.length - 1]}
       championship={driversChampionshipMock}
     />
   );

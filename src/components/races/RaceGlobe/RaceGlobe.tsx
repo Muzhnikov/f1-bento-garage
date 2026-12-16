@@ -101,7 +101,9 @@ export default function RaceGlobe({ races }: RaceGlobeProps) {
           <span className={styles.kicker}>
             <Route aria-hidden='true' /> 2026 world tour
           </span>
-          <h1 id='race-globe-title'>Around the world in 24 races</h1>
+          <h1 id='race-globe-title'>
+            Around the world in {mappedRaces.length} races
+          </h1>
         </div>
         <p>
           Follow the championship route, rotate the globe and select a Grand

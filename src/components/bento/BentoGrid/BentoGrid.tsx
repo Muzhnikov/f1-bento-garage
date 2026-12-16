@@ -1,5 +1,4 @@
 import type { CSSProperties } from 'react';
-
 import { CarCard } from '@/components/bento/CarCard/CarCard';
 import DriverCard from '@/components/bento/DriverCard/DriverCard';
 import GarageCard from '@/components/bento/GarageCard/GarageCard';
@@ -11,9 +10,9 @@ import StandingsCard from '@/components/bento/StandingsCard/StandingsCard';
 import TeamStatsCard from '@/components/bento/TeamStats/TeamStatsCard';
 import TeamsNavigationCard from '@/components/bento/TeamsNavigation/TeamsNavigationCard';
 import TelemetryCard from '@/components/bento/TelemetryCard/TelemetryCard';
+import type { Race } from '@/types/race';
 import type {
   ChampionshipDriver,
-  NextRace,
   Team,
   TeamNavigationItem,
 } from '@/types/team';
@@ -22,7 +21,7 @@ import styles from './BentoGrid.module.css';
 interface BentoGridProps {
   team: Team;
   teamsNavigation: TeamNavigationItem[];
-  race: NextRace;
+  race: Race;
   championship: ChampionshipDriver[];
 }
 

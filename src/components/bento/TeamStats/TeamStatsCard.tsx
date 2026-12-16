@@ -1,4 +1,4 @@
-import { Flag, Gauge, Trophy, Wrench } from 'lucide-react';
+import { Flag, ListOrdered, Star, Trophy } from 'lucide-react';
 
 import { Card } from '@/components/ui/Card/Card';
 import type { TeamStat } from '@/types/team';
@@ -12,8 +12,8 @@ interface TeamStatsCardProps {
 const icons = {
   Wins: Trophy,
   Podiums: Flag,
-  'Top Speed': Gauge,
-  'Fastest Pit Stop': Wrench,
+  Position: ListOrdered,
+  Points: Star,
 };
 
 function StatItem({ label, value, unit, variant }: TeamStat) {
@@ -34,7 +34,7 @@ function StatItem({ label, value, unit, variant }: TeamStat) {
 
 export default function TeamStatsCard({ stats }: TeamStatsCardProps) {
   return (
-    <Card header='Team stats' className={styles.card}>
+    <Card header='2026 team stats' className={styles.card}>
       <div className={styles.grid}>
         {stats.map((stat) => (
           <StatItem key={stat.label} {...stat} />
